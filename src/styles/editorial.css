@@ -1,0 +1,597 @@
+/* ============================================================================
+   THANHPHAT — Editorial Architectural Design System
+   Dual-Temperature Iso-Lightness Palette (Obsidian-Slate / Espresso-Bronze)
+   Accents: Architectural Mint-Teal (Cold) & Burnished Amber-Gold (Warm)
+   ============================================================================ */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Cold Architectural Grounds */
+  --bg-deepest: #060a0d;
+  --bg-base: #0b1217;
+  --bg-plate: #101a21;
+  --bg-elevated: #16232d;
+  --bg-ghost: #1d2e3b;
+  --glass-nav: rgba(13, 22, 29, 0.82);
+
+  /* Warm Architectural Grounds (Iso-lightness shift for Journey & Contact) */
+  --warm-ground: #1c140f;
+  --warm-elevated: #271c15;
+  --warm-hairline: #3c2b20;
+
+  /* Neutral Inks */
+  --ink-50: #f4f7f8;
+  --ink-100: #e7edef;
+  --ink-150: #d1dce0;
+  --ink-300: #97aab5;
+  --ink-400: #778b98;
+  --hairline: #1d2d38;
+  --hairline-strong: #2c4150;
+
+  /* Cold Accent — Architectural Mint-Teal */
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-strong: #14b8a6;
+  --accent-dim: rgba(45, 212, 191, 0.13);
+  --accent-border: rgba(45, 212, 191, 0.34);
+  --on-accent: #051316;
+
+  /* Warm Accent — Burnished Amber-Gold */
+  --ember: #df8626;
+  --ember-hover: #f5a64a;
+  --ember-dim: rgba(223, 134, 38, 0.14);
+  --ember-border: rgba(223, 134, 38, 0.38);
+
+  /* Ambient Hero Halo & Shadow */
+  --hero-halo: radial-gradient(
+    ellipse 55% 60% at 72% 46%,
+    rgba(45, 212, 191, 0.09) 0%,
+    rgba(223, 134, 38, 0.04) 45%,
+    transparent 75%
+  );
+  --capsule-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Cold Gallery Paper Grounds */
+  --bg-deepest: #e5eeec;
+  --bg-base: #f7faf9;
+  --bg-plate: #eef4f2;
+  --bg-elevated: #ffffff;
+  --bg-ghost: #d4e1dd;
+  --glass-nav: rgba(247, 250, 249, 0.86);
+
+  /* Warm Parchment Grounds */
+  --warm-ground: #faf3ea;
+  --warm-elevated: #f3e7d8;
+  --warm-hairline: #e2cfb9;
+
+  /* Crisp Editorial Inks */
+  --ink-50: #0a1419;
+  --ink-100: #111f26;
+  --ink-150: #24343d;
+  --ink-300: #4c616d;
+  --ink-400: #667b87;
+  --hairline: #d4e0de;
+  --hairline-strong: #b6c8c5;
+
+  /* Cold Accent — Deep Architectural Teal */
+  --accent: #0d7a6f;
+  --accent-hover: #0a5f56;
+  --accent-strong: #0b6b61;
+  --accent-dim: rgba(13, 122, 111, 0.1);
+  --accent-border: rgba(13, 122, 111, 0.32);
+  --on-accent: #f7faf9;
+
+  /* Warm Accent — Deep Burnished Copper */
+  --ember: #b96012;
+  --ember-hover: #944a0b;
+  --ember-dim: rgba(185, 96, 18, 0.11);
+  --ember-border: rgba(185, 96, 18, 0.36);
+
+  --hero-halo: radial-gradient(
+    ellipse 55% 60% at 72% 46%,
+    rgba(13, 122, 111, 0.09) 0%,
+    rgba(185, 96, 18, 0.05) 48%,
+    transparent 75%
+  );
+  --capsule-shadow: 0 18px 36px -18px rgba(10, 20, 25, 0.22), 0 0 0 1px rgba(10, 20, 25, 0.08);
+}
+
+/* ============================================================================
+   Base & Typography (Vietnamese-Safe Diacritic Headroom)
+   ============================================================================ */
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-base);
+  color: var(--ink-150);
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-base);
+  color: var(--ink-150);
+  overflow-x: clip;
+  line-height: 1.65;
+  transition: background-color 320ms ease, color 320ms ease;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.font-display {
+  font-family: 'Anton', Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 0.98;
+}
+
+/* Prevents stacked Vietnamese diacritics (ĐẶNG, THÀNH, PHÁT, Kiến) from clipping */
+.display-safe {
+  padding-block: 0.1em;
+  margin-block: -0.06em;
+}
+
+.font-editorial {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+}
+
+.font-mono-tab {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial Container Widths */
+.shell {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.shell-narrow {
+  width: 100%;
+  max-width: 860px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* Eyebrow rule marker */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-300);
+}
+
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 1.75rem;
+  height: 1px;
+  background-color: var(--accent);
+}
+
+.eyebrow-warm::before {
+  background-color: var(--ember);
+}
+
+/* Section Top Short Accent Bar */
+.section-bar {
+  width: 4rem;
+  height: 2px;
+  background-color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+.section-bar-warm {
+  background-color: var(--ember);
+}
+
+/* Editorial Sharp-Radius Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.82rem 1.55rem;
+  border-radius: 4px;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.82rem 1.55rem;
+  border-radius: 4px;
+  background-color: transparent;
+  color: var(--ink-100);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  border: 1px solid var(--hairline-strong);
+  cursor: pointer;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    color 200ms ease,
+    background-color 200ms ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.btn-warm-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.65rem;
+  border-radius: 4px;
+  background-color: var(--ember);
+  color: #120b06;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease;
+}
+
+[data-theme='light'] .btn-warm-primary {
+  color: #fffaf5;
+}
+
+.btn-warm-primary:hover {
+  background-color: var(--ember-hover);
+  transform: translateY(-2px);
+}
+
+.btn-warm-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.65rem;
+  border-radius: 4px;
+  background-color: transparent;
+  color: var(--ink-100);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  border: 1px solid var(--warm-hairline);
+  cursor: pointer;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.btn-warm-secondary:hover {
+  border-color: var(--ember);
+  color: var(--ember-hover);
+  transform: translateY(-2px);
+}
+
+/* ============================================================================
+   Header Capsule Morph & Auto-Tuck
+   ============================================================================ */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding-inline: clamp(0.75rem, 3vw, 2rem);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding-top 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.site-header.is-tucked {
+  transform: translateY(-120%);
+}
+
+.site-header.is-scrolled {
+  padding-top: 0.75rem;
+}
+
+.header-inner {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 1200px;
+  height: 64px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2.5vw, 2rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-radius: 0;
+  background-color: transparent;
+  border: 1px solid transparent;
+  transition: max-width 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 360ms ease,
+    border-radius 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms ease,
+    border-color 360ms ease,
+    backdrop-filter 360ms ease;
+}
+
+.site-header.is-scrolled .header-inner {
+  max-width: 1060px;
+  height: 58px;
+  border-radius: 8px;
+  background-color: var(--glass-nav);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  border-color: var(--hairline-strong);
+  box-shadow: var(--capsule-shadow);
+}
+
+.nav-link {
+  position: relative;
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--ink-300);
+  text-decoration: none;
+  padding-block: 0.4rem;
+  transition: color 180ms ease;
+}
+
+.nav-link:hover,
+.nav-link[aria-current='true'] {
+  color: var(--ink-50);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link[aria-current='true']::after {
+  transform: scaleX(1);
+}
+
+/* ============================================================================
+   Hero Specular Sheen & Portrait 3D Tilt
+   ============================================================================ */
+
+.hero-plate-wrap {
+  perspective: 1100px;
+}
+
+.hero-plate {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--bg-plate);
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 280ms ease;
+  will-change: transform;
+}
+
+.hero-plate:hover {
+  border-color: var(--accent-border);
+}
+
+.hero-sheen {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.14) 48%,
+    rgba(45, 212, 191, 0.14) 52%,
+    transparent 62%
+  );
+  transform: translateX(-110%) skewX(-16deg);
+  animation: heroSheenSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.75s 1 forwards;
+  pointer-events: none;
+  z-index: 4;
+}
+
+@keyframes heroSheenSweep {
+  to {
+    transform: translateX(130%) skewX(-16deg);
+  }
+}
+
+/* ============================================================================
+   Kinetic Marquee Band
+   ============================================================================ */
+
+.marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScroll 38s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ============================================================================
+   Scroll Reveals & Section Signatures
+   ============================================================================ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Skills ledger gliding scan hairline */
+.skills-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--accent) 18%,
+    var(--accent-hover) 50%,
+    var(--accent) 82%,
+    transparent 100%
+  );
+  box-shadow: 0 0 18px var(--accent-dim);
+  pointer-events: none;
+  z-index: 2;
+  transition: top 140ms linear, opacity 260ms ease;
+}
+
+/* Focus row progressive underline */
+.focus-row {
+  position: relative;
+  border-bottom: 1px solid var(--hairline);
+  transition: background-color 240ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.focus-row::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  background-color: var(--accent);
+  transform: scaleX(var(--row-progress, 0));
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.focus-row:hover {
+  background-color: var(--accent-dim);
+}
+
+.focus-row:hover::after {
+  transform: scaleX(1);
+}
+
+/* FAQ Accordion transitions */
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-answer[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.faq-answer > div {
+  overflow: hidden;
+}
+
+/* Monumental Footer Watermark Wipe */
+.footer-watermark {
+  font-size: clamp(4.2rem, 15.8vw, 15.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  color: var(--bg-ghost);
+  user-select: none;
+  transition: clip-path 120ms linear;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+  .hero-sheen {
+    animation: none !important;
+    display: none;
+  }
+}
+
