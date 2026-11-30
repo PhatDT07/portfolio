@@ -134,13 +134,13 @@ body {
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: -0.015em;
-  line-height: 0.98;
+  line-height: 1.15;
 }
 
-/* Prevents stacked Vietnamese diacritics (ĐẶNG, THÀNH, PHÁT, Kiến) from clipping */
+/* Generous vertical headroom so stacked Vietnamese diacritics (ĐẶNG, PHÁT, HỎI, LIÊN HỆ) never clip or collide */
 .display-safe {
-  padding-block: 0.1em;
-  margin-block: -0.06em;
+  padding-top: 0.14em;
+  padding-bottom: 0.14em;
 }
 
 .font-editorial {

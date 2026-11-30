@@ -98,11 +98,12 @@ export function Hero({ lang, onCopyEmail, emailCopied }: HeroProps) {
               className="font-display display-safe m-0 select-none"
               style={{
                 fontSize: 'clamp(3.6rem, 1.5rem + 7.2vw, 8.6rem)',
+                lineHeight: 1.18,
                 color: 'var(--ink-50)',
               }}
             >
               <span className="block">{SITE_PROFILE.fullNameLine1}</span>
-              <span className="block" style={{ color: 'var(--ink-100)' }}>
+              <span className="block mt-1" style={{ color: 'var(--ink-100)' }}>
                 {SITE_PROFILE.fullNameLine2}
                 <span style={{ color: 'var(--accent)' }}>.</span>
               </span>

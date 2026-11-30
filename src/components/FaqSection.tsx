@@ -21,9 +21,9 @@ export function FaqSection({ lang }: FaqSectionProps) {
       <div className="shell-narrow">
         <div className="reveal mb-12">
           <div className="section-bar" />
-          <span className="eyebrow block mb-3">{UI_COPY.faq.eyebrow[lang]}</span>
+          <span className="eyebrow block mb-4">{UI_COPY.faq.eyebrow[lang]}</span>
           <h2
-            className="font-display display-safe m-0 mb-3"
+            className="font-display display-safe m-0 mb-4"
             style={{
               fontSize: 'clamp(2.6rem, 5vw, 4.4rem)',
               color: 'var(--ink-50)',

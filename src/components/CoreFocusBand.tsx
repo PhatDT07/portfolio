@@ -53,7 +53,7 @@ export function CoreFocusBand({ lang }: CoreFocusBandProps) {
       <div className="shell">
         <div className="reveal mb-14">
           <div className="section-bar" />
-          <span className="eyebrow block mb-3">{UI_COPY.focus.eyebrow[lang]}</span>
+          <span className="eyebrow block mb-4">{UI_COPY.focus.eyebrow[lang]}</span>
           <h2
             className="font-display display-safe m-0"
             style={{

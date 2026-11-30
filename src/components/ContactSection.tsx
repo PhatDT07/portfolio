@@ -20,11 +20,11 @@ export function ContactSection({ lang, onCopy, copiedKey }: ContactSectionProps)
       <div className="shell-narrow">
         <div className="reveal">
           <div className="section-bar section-bar-warm" />
-          <span className="eyebrow eyebrow-warm block mb-3">
+          <span className="eyebrow eyebrow-warm block mb-4">
             {UI_COPY.contact.eyebrow[lang]}
           </span>
           <h2
-            className="font-display display-safe m-0 mb-5"
+            className="font-display display-safe m-0 mb-7"
             style={{
               fontSize: 'clamp(3rem, 6vw, 5.2rem)',
               color: 'var(--ink-50)',

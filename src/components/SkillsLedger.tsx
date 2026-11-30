@@ -86,6 +86,7 @@ export function SkillsLedger({ lang }: SkillsLedgerProps) {
   const [selectedGroup, setSelectedGroup] = useState<string>('all');
   const ledgerRef = useRef<HTMLDivElement>(null);
   const [scanTop, setScanTop] = useState<number | null>(null);
+  const [hoveredRowIndex, setHoveredRowIndex] = useState<string | null>(null);
 
   const totalCount = SKILL_GROUPS.reduce((sum, g) => sum + g.items.length, 0);
   const visibleGroups =
@@ -102,12 +103,37 @@ export function SkillsLedger({ lang }: SkillsLedgerProps) {
       rafId = 0;
       const el = ledgerRef.current;
       if (!el) return;
-      const rect = el.getBoundingClientRect();
+      const containerRect = el.getBoundingClientRect();
       const pivot = window.innerHeight * 0.52;
-      if (pivot >= rect.top && pivot <= rect.bottom) {
-        setScanTop(pivot - rect.top);
-      } else {
+
+      if (pivot < containerRect.top || pivot > containerRect.bottom) {
         setScanTop(null);
+        return;
+      }
+
+      // Snap the gliding accent hairline cleanly onto the bottom rule of the nearest skill row
+      // so it NEVER slices through text.
+      const rows = Array.from(el.querySelectorAll<HTMLLIElement>('[data-skill-row]'));
+      if (!rows.length) {
+        setScanTop(null);
+        return;
+      }
+
+      let bestRow: HTMLLIElement | null = null;
+      let bestDist = Infinity;
+      for (const row of rows) {
+        const r = row.getBoundingClientRect();
+        const mid = (r.top + r.bottom) / 2;
+        const dist = Math.abs(mid - pivot);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestRow = row;
+        }
+      }
+
+      if (bestRow) {
+        const br = bestRow.getBoundingClientRect();
+        setScanTop(br.bottom - containerRect.top - 1);
       }
     };
 
@@ -117,8 +143,10 @@ export function SkillsLedger({ lang }: SkillsLedgerProps) {
 
     updateScan();
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [selectedGroup]);
@@ -225,16 +253,27 @@ export function SkillsLedger({ lang }: SkillsLedgerProps) {
                 className="m-0 p-0 list-none border-t"
                 style={{ borderColor: 'var(--hairline)' }}
               >
-                {group.items.map((item) => (
+                {group.items.map((item) => {
+                  const isHovered = hoveredRowIndex === item.index;
+                  return (
                   <li
                     key={item.index}
+                    data-skill-row={item.index}
                     className="group relative grid grid-cols-[52px_1fr_auto] sm:grid-cols-[64px_minmax(0,1fr)_auto_44px] items-center gap-4 py-4 sm:py-5 px-2 sm:px-3 border-b transition-colors duration-200"
-                    style={{ borderColor: 'var(--hairline)' }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = 'var(--accent-dim)';
+                    style={{
+                      borderColor: isHovered ? 'var(--accent)' : 'var(--hairline)',
+                      backgroundColor: isHovered ? 'var(--accent-dim)' : 'transparent',
                     }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.backgroundColor = 'transparent';
+                    onMouseEnter={(e) => {
+                      setHoveredRowIndex(item.index);
+                      if (ledgerRef.current) {
+                        const cr = ledgerRef.current.getBoundingClientRect();
+                        const rr = e.currentTarget.getBoundingClientRect();
+                        setScanTop(rr.bottom - cr.top - 1);
+                      }
+                    }}
+                    onMouseLeave={() => {
+                      setHoveredRowIndex(null);
                     }}
                   >
                     {/* Index */}
@@ -269,7 +308,8 @@ export function SkillsLedger({ lang }: SkillsLedgerProps) {
                       <SkillIcon iconKey={item.iconKey} />
                     </span>
                   </li>
-                ))}
+                  );
+                })}
               </ol>
             </div>
           ))}
