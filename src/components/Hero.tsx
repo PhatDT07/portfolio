@@ -54,18 +54,18 @@ export function Hero({ lang, onCopyEmail, emailCopied }: HeroProps) {
   return (
     <section
       id="about"
-      className="relative min-h-[100dvh] flex flex-col justify-center pt-28 pb-16 md:pt-32 md:pb-20"
+      className="relative min-h-[100dvh] flex flex-col justify-center pt-24 pb-12 md:pt-24 md:pb-14"
       style={{
         backgroundColor: 'var(--bg-base)',
         backgroundImage: 'var(--hero-halo)',
       }}
     >
       <div className="shell">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
           {/* Left Editorial Column */}
           <div className="lg:col-span-7 flex flex-col items-start">
             {/* Telemetry & Availability Strip */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-7">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-5">
               <span className="eyebrow">
                 <span className="relative flex h-2 w-2 mr-0.5">
                   <span
@@ -111,7 +111,7 @@ export function Hero({ lang, onCopyEmail, emailCopied }: HeroProps) {
 
             {/* Italic Serif Role & Location */}
             <p
-              className="font-editorial mt-6 mb-3"
+              className="font-editorial mt-4 mb-2"
               style={{
                 fontSize: 'clamp(1.25rem, 1.05rem + 0.5vw, 1.55rem)',
                 color: 'var(--ink-300)',
@@ -122,14 +122,14 @@ export function Hero({ lang, onCopyEmail, emailCopied }: HeroProps) {
 
             {/* Ultra-crisp Statement */}
             <p
-              className="text-base sm:text-lg max-w-[44ch] mb-9 font-normal"
+              className="text-base sm:text-lg max-w-[44ch] mb-7 font-normal"
               style={{ color: 'var(--ink-150)' }}
             >
               {SITE_PROFILE.headlineLede[lang]}
             </p>
 
             {/* Action Row */}
-            <div className="flex flex-wrap items-center gap-3.5 mb-12">
+            <div className="flex flex-wrap items-center gap-3.5 mb-8">
               <a href="#portfolio" className="btn-primary">
                 <span>{UI_COPY.hero.ctaProjects[lang]}</span>
                 <ArrowDownRight className="w-4 h-4" />
@@ -159,7 +159,7 @@ export function Hero({ lang, onCopyEmail, emailCopied }: HeroProps) {
 
             {/* Verifiable Architectural Statrail */}
             <dl
-              className="w-full max-w-[540px] grid grid-cols-3 pt-6 border-t"
+              className="w-full max-w-[540px] grid grid-cols-3 pt-5 border-t"
               style={{ borderColor: 'var(--hairline)' }}
             >
               {SITE_PROFILE.stats.map((stat, idx) => (
