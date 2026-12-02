@@ -724,39 +724,12 @@ export function LanyardBadge({ lang }: LanyardBadgeProps) {
                   {SITE_PROFILE.fullName}
                 </div>
                 <div
-                  className="font-editorial text-[0.95rem] leading-snug mb-2"
+                  className="font-editorial text-[0.95rem] leading-snug"
                   style={{ color: 'var(--ink-300)' }}
                 >
                   {lang === 'vi'
                     ? 'Kỹ sư phần mềm Full-Stack'
                     : 'Full-Stack Software Engineer'}
-                </div>
-
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[3px] border font-mono-tab text-[0.58rem] tracking-[0.1em] uppercase"
-                    style={{
-                      borderColor: 'var(--accent-border)',
-                      backgroundColor: 'var(--accent-dim)',
-                      color: 'var(--accent)',
-                    }}
-                  >
-                    <span
-                      className="w-1.5 h-1.5 rounded-full"
-                      style={{ backgroundColor: 'var(--accent)' }}
-                    />
-                    {lang === 'vi' ? 'SẴN SÀNG · TP. HCM' : 'AVAILABLE · HCMC'}
-                  </span>
-                  <span
-                    className="px-2 py-0.5 rounded-[3px] border font-mono-tab text-[0.58rem] tracking-[0.1em] uppercase"
-                    style={{
-                      borderColor: 'var(--ember-border)',
-                      backgroundColor: 'var(--ember-dim)',
-                      color: 'var(--ember-hover)',
-                    }}
-                  >
-                    FPTU · SE
-                  </span>
                 </div>
               </div>
 
