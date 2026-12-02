@@ -74,8 +74,8 @@ export function Footer({ lang }: FooterProps) {
               { href: '#about', label: UI_COPY.nav.about[lang] },
               { href: '#skills', label: UI_COPY.nav.skills[lang] },
               { href: '#portfolio', label: UI_COPY.nav.projects[lang] },
-              { href: '#experience', label: UI_COPY.nav.journey[lang] },
-              { href: '#focus', label: UI_COPY.nav.focus[lang] },
+              { href: '#case-studies', label: UI_COPY.nav.caseStudies[lang] },
+              { href: '#experience', label: UI_COPY.nav.experience[lang] },
               { href: '#contact', label: UI_COPY.nav.contact[lang] },
             ].map((link) => (
               <a

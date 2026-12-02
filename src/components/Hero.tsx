@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
 import { ArrowDownRight, Check, Copy, Mail } from 'lucide-react';
 import { Lang, SITE_PROFILE, UI_COPY } from '../data/portfolioData';
 import { useHcmcClock } from '../hooks/useEditorialMotion';
+import { LanyardBadge } from './LanyardBadge';
 
 interface HeroProps {
   lang: Lang;
@@ -11,50 +11,11 @@ interface HeroProps {
 
 export function Hero({ lang, onCopyEmail, emailCopied }: HeroProps) {
   const clock = useHcmcClock();
-  const plateRef = useRef<HTMLDivElement>(null);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-  const [parallaxY, setParallaxY] = useState(0);
-
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
-
-    let rafId = 0;
-    const onScroll = () => {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(() => {
-        rafId = 0;
-        const clamped = Math.min(window.scrollY, 700);
-        setParallaxY((clamped / 700) * -28);
-      });
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, []);
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== 'mouse' || !plateRef.current) return;
-    const rect = plateRef.current.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({
-      rx: -ny * 6.5,
-      ry: nx * 6.5,
-    });
-  };
-
-  const handlePointerLeave = () => {
-    setTilt({ rx: 0, ry: 0 });
-  };
 
   return (
     <section
       id="about"
-      className="relative min-h-[100dvh] flex flex-col justify-center pt-24 pb-12 md:pt-24 md:pb-14"
+      className="relative min-h-[100dvh] flex flex-col justify-center overflow-x-clip pt-24 pb-12 md:pt-20 md:pb-14"
       style={{
         backgroundColor: 'var(--bg-base)',
         backgroundImage: 'var(--hero-halo)',
@@ -64,34 +25,24 @@ export function Hero({ lang, onCopyEmail, emailCopied }: HeroProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
           {/* Left Editorial Column */}
           <div className="lg:col-span-7 flex flex-col items-start">
-            {/* Telemetry & Availability Strip */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-5">
-              <span className="eyebrow">
-                <span className="relative flex h-2 w-2 mr-0.5">
-                  <span
-                    className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
-                    style={{ backgroundColor: 'var(--accent)' }}
-                  />
-                  <span
-                    className="relative inline-flex rounded-full h-2 w-2"
-                    style={{ backgroundColor: 'var(--accent)' }}
-                  />
-                </span>
-                {SITE_PROFILE.availability[lang]}
-              </span>
-
-              {clock && (
+            {/* Telemetry Strip */}
+            {clock && (
+              <div className="mb-5">
                 <span
-                  className="font-mono-tab text-[0.72rem] tracking-widest px-2.5 py-0.5 rounded-[3px] border"
+                  className="inline-flex items-center gap-2 font-mono-tab text-[0.72rem] tracking-widest px-2.5 py-1 rounded-[3px] border"
                   style={{
                     color: 'var(--ink-400)',
                     borderColor: 'var(--hairline-strong)',
                   }}
                 >
-                  HCMC · {clock} GMT+7
+                  <span
+                    className="w-1.5 h-1.5 rounded-full animate-pulse"
+                    style={{ backgroundColor: 'var(--accent)' }}
+                  />
+                  {lang === 'vi' ? 'TP. HCM' : 'HCMC'} · {clock} GMT+7
                 </span>
-              )}
-            </div>
+              </div>
+            )}
 
             {/* Colossal Stacked Editorial Headline */}
             <h1
@@ -185,184 +136,9 @@ export function Hero({ lang, onCopyEmail, emailCopied }: HeroProps) {
             </dl>
           </div>
 
-          {/* Right Column — 3:4 Editorial Portrait Plate */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div
-              className="hero-plate-wrap w-full max-w-[385px]"
-              style={{ transform: `translate3d(0, ${parallaxY}px, 0)` }}
-            >
-              {/* Print Registration Marks */}
-              <div className="relative p-3">
-                <span
-                  aria-hidden="true"
-                  className="absolute top-0 left-0 font-mono-tab text-xs leading-none select-none"
-                  style={{ color: 'var(--accent)' }}
-                >
-                  +
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="absolute top-0 right-0 font-mono-tab text-xs leading-none select-none"
-                  style={{ color: 'var(--hairline-strong)' }}
-                >
-                  +
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="absolute bottom-0 left-0 font-mono-tab text-xs leading-none select-none"
-                  style={{ color: 'var(--hairline-strong)' }}
-                >
-                  +
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="absolute bottom-0 right-0 font-mono-tab text-xs leading-none select-none"
-                  style={{ color: 'var(--ember)' }}
-                >
-                  +
-                </span>
-
-                <div
-                  ref={plateRef}
-                  onPointerMove={handlePointerMove}
-                  onPointerLeave={handlePointerLeave}
-                  className="hero-plate aspect-[3/4] w-full rounded-[3px]"
-                  style={{
-                    transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-                  }}
-                >
-                  <i className="hero-sheen" aria-hidden="true" />
-
-                  {SITE_PROFILE.avatarImage ? (
-                    <img
-                      src={SITE_PROFILE.avatarImage}
-                      alt={SITE_PROFILE.fullName}
-                      className="w-full h-full object-cover block"
-                    />
-                  ) : (
-                    /* Bespoke Architectural Portrait Studio Frame — automatically swaps once avatarImage is provided */
-                    <div className="relative w-full h-full flex flex-col justify-between p-6 overflow-hidden">
-                      {/* Architectural Blueprint Grid */}
-                      <svg
-                        aria-hidden="true"
-                        className="absolute inset-0 w-full h-full opacity-35 pointer-events-none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <defs>
-                          <pattern
-                            id="hero-grid"
-                            width="32"
-                            height="32"
-                            patternUnits="userSpaceOnUse"
-                          >
-                            <path
-                              d="M 32 0 L 0 0 0 32"
-                              fill="none"
-                              stroke="var(--hairline-strong)"
-                              strokeWidth="0.7"
-                            />
-                          </pattern>
-                        </defs>
-                        <rect width="100%" height="100%" fill="url(#hero-grid)" />
-                        <circle
-                          cx="50%"
-                          cy="46%"
-                          r="110"
-                          fill="none"
-                          stroke="var(--accent-border)"
-                          strokeWidth="1"
-                          strokeDasharray="4 6"
-                        />
-                        <circle
-                          cx="50%"
-                          cy="46%"
-                          r="148"
-                          fill="none"
-                          stroke="var(--hairline-strong)"
-                          strokeWidth="0.8"
-                        />
-                        <line
-                          x1="0"
-                          y1="46%"
-                          x2="100%"
-                          y2="46%"
-                          stroke="var(--hairline)"
-                          strokeWidth="0.8"
-                        />
-                        <line
-                          x1="50%"
-                          y1="0"
-                          x2="50%"
-                          y2="100%"
-                          stroke="var(--hairline)"
-                          strokeWidth="0.8"
-                        />
-                      </svg>
-
-                      {/* Top Plate Header */}
-                      <div className="relative z-10 flex items-center justify-between font-mono-tab text-[0.65rem] tracking-[0.16em]">
-                        <span style={{ color: 'var(--accent)' }}>PLATE 00 / PORTRAIT</span>
-                        <span style={{ color: 'var(--ink-400)' }}>3:4 RATIO</span>
-                      </div>
-
-                      {/* Center Architectural Monogram Emblem */}
-                      <div className="relative z-10 flex flex-col items-center justify-center text-center my-auto">
-                        <div
-                          className="w-36 h-36 rounded-full border flex items-center justify-center mb-5 relative"
-                          style={{
-                            borderColor: 'var(--accent-border)',
-                            background:
-                              'radial-gradient(circle at 35% 30%, var(--accent-dim), transparent 72%)',
-                          }}
-                        >
-                          <span
-                            className="font-display text-6xl tracking-tight select-none"
-                            style={{ color: 'var(--ink-50)' }}
-                          >
-                            TP
-                          </span>
-                          <span
-                            className="absolute -bottom-2.5 px-2.5 py-0.5 text-[0.62rem] font-mono-tab tracking-[0.18em] uppercase border rounded-[2px]"
-                            style={{
-                              backgroundColor: 'var(--bg-base)',
-                              borderColor: 'var(--ember-border)',
-                              color: 'var(--ember-hover)',
-                            }}
-                          >
-                            FULL-STACK
-                          </span>
-                        </div>
-
-                        <p
-                          className="font-editorial text-lg mb-1"
-                          style={{ color: 'var(--ink-100)' }}
-                        >
-                          {SITE_PROFILE.fullName}
-                        </p>
-                        <p
-                          className="font-mono-tab text-[0.64rem] tracking-[0.15em] uppercase"
-                          style={{ color: 'var(--ink-400)' }}
-                        >
-                          {UI_COPY.hero.portraitCaption[lang]}
-                        </p>
-                      </div>
-
-                      {/* Bottom Coordinate Bar */}
-                      <div
-                        className="relative z-10 pt-3 border-t flex items-center justify-between font-mono-tab text-[0.64rem] tracking-[0.12em]"
-                        style={{
-                          borderColor: 'var(--hairline-strong)',
-                          color: 'var(--ink-400)',
-                        }}
-                      >
-                        <span>10.8231° N · 106.6297° E</span>
-                        <span style={{ color: 'var(--accent)' }}>SE · FPTU</span>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
+          {/* Right Column — Interactive "Portfolio" Particle Wordmark & Hanging 3D ID Badge */}
+          <div className="lg:col-span-5 flex flex-col items-center">
+            <LanyardBadge lang={lang} />
           </div>
         </div>
       </div>

@@ -8,14 +8,20 @@ import { KineticMarquee } from './components/KineticMarquee';
 import { SkillsLedger } from './components/SkillsLedger';
 import { ProjectsShowcase } from './components/ProjectsShowcase';
 import { ProjectDrawer } from './components/ProjectDrawer';
+import { CaseStudiesSection } from './components/CaseStudiesSection';
 import { JourneySection } from './components/JourneySection';
-import { CoreFocusBand } from './components/CoreFocusBand';
-import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { CommandPalette } from './components/CommandPalette';
 
-const SECTION_IDS = ['about', 'skills', 'portfolio', 'experience', 'focus', 'contact'];
+const SECTION_IDS = [
+  'about',
+  'skills',
+  'portfolio',
+  'case-studies',
+  'experience',
+  'contact',
+];
 
 export default function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -124,11 +130,9 @@ export default function App() {
           onSelectProject={(project) => setSelectedProject(project)}
         />
 
+        <CaseStudiesSection lang={lang} />
+
         <JourneySection lang={lang} />
-
-        <CoreFocusBand lang={lang} />
-
-        <FaqSection lang={lang} />
 
         <ContactSection
           lang={lang}

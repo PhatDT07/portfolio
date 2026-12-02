@@ -287,7 +287,7 @@ export function JourneySection({ lang }: JourneySectionProps) {
                 className="font-mono-tab text-xs tracking-widest"
                 style={{ color: 'var(--ink-400)' }}
               >
-                0{CERTIFICATIONS.length} CERTS
+                0{CERTIFICATIONS.length} {lang === 'vi' ? 'CHỨNG CHỈ' : 'CERTS'}
               </span>
             </div>
 

@@ -63,6 +63,9 @@ export interface ProjectItem {
    */
   image?: string;
   secondaryImage?: string;
+  imagePosition?: 'top' | 'center' | 'bottom';
+  imageFit?: 'cover' | 'contain';
+  imageBg?: string;
   visualTheme: 'parking' | 'gas' | 'smartmeet' | 'gallery' | 'birthday';
   liveUrl?: string;
   repoUrl?: string;
@@ -109,6 +112,57 @@ export interface FaqItem {
   answer: BilingualText;
 }
 
+export interface CaseStudyItem {
+  id: string;
+  index: string;
+  tabLabel: string;
+  title: BilingualText;
+  context: BilingualText;
+  stackSummary: string;
+  problem: {
+    intro: BilingualText;
+    points: {
+      vi: string[];
+      en: string[];
+    };
+    goal: BilingualText;
+  };
+  requirements: {
+    roles: {
+      actor: BilingualText;
+      functions: BilingualText;
+    }[];
+    rules: {
+      vi: string[];
+      en: string[];
+    };
+  };
+  architecture: {
+    overview: BilingualText;
+    nodes: {
+      layer: BilingualText;
+      title: BilingualText;
+      detail: BilingualText;
+    }[];
+    communication: {
+      vi: string[];
+      en: string[];
+    };
+  };
+  businessFlow: {
+    scenario: BilingualText;
+    steps: {
+      actor: BilingualText;
+      action: BilingualText;
+    }[];
+  };
+  decisions: {
+    topic: BilingualText;
+    decision: BilingualText;
+    reason: BilingualText;
+  }[];
+}
+
 export const SITE_PROFILE = {
   brand: 'THANHPHAT',
   fullNameLine1: 'ĐẶNG THÀNH',
@@ -118,17 +172,13 @@ export const SITE_PROFILE = {
    * Drop your intro portrait into `public/images/avatar.jpg` and change to `'./images/avatar.jpg'`
    */
   avatarImage: '' as string,
-  availability: {
-    vi: 'ĐANG SẴN SÀNG · DỰ ÁN & CƠ HỘI MỚI',
-    en: 'AVAILABLE · OPEN TO NEW OPPORTUNITIES',
-  },
   roleLocation: {
     vi: 'Kỹ sư phần mềm Full-Stack · Hồ Chí Minh, Việt Nam',
     en: 'Full-Stack Software Engineer · Ho Chi Minh City, Vietnam',
   },
   headlineLede: {
-    vi: 'Tôi thiết kế, xây và ship sản phẩm thật.',
-    en: 'I design, engineer, and ship real products.',
+    vi: 'Biến bài toán phức tạp thành phần mềm rõ ràng, bền bỉ và đáng dùng.',
+    en: 'Turning complex problems into clean, resilient, ship-ready software.',
   },
   contact: {
     phone: '+84 847 427 827',
@@ -147,7 +197,7 @@ export const SITE_PROFILE = {
   stats: [
     {
       label: { vi: 'SẢN PHẨM WEB', en: 'WEB PRODUCTS' },
-      value: '05+',
+      value: '10+',
     },
     {
       label: { vi: 'KỸ NĂNG · NHÓM', en: 'SKILLS · GROUPS' },
@@ -211,8 +261,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     id: 'databases',
-    title: { vi: 'Database', en: 'Databases' },
-    shortLabel: { vi: 'Database', en: 'Database' },
+    title: { vi: 'Cơ sở dữ liệu', en: 'Databases' },
+    shortLabel: { vi: 'Cơ sở dữ liệu', en: 'Database' },
     items: [
       { index: '11', name: 'MongoDB', note: { vi: 'NoSQL Document Store', en: 'NoSQL Document Store' }, iconKey: 'database' },
       { index: '12', name: 'MySQL', note: { vi: 'Relational SQL', en: 'Relational SQL' }, iconKey: 'table' },
@@ -255,9 +305,48 @@ export const SKILL_GROUPS: SkillGroup[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'web-parking',
+    id: 'web-gas',
     number: '01',
-    title: 'Web Parking',
+    title: 'Web Gas — Gas Thành Nam',
+    subtitle: {
+      vi: 'Hệ thống đặt gas trực tuyến & điều phối giao nhận đa vai trò',
+      en: 'Online Gas Ordering & Multi-Role Delivery Ecosystem',
+    },
+    scope: 'solo',
+    category: { vi: 'Thương mại điện tử · Vận hành đa vai trò', en: 'E-Commerce · Multi-Role Operations' },
+    summary: {
+      vi: 'Website thương mại và quản trị chuỗi cung ứng gas toàn diện: đặt hàng, đổi vỏ bình, thanh toán trực tuyến và điều phối giao hàng qua 4 cổng vai trò riêng biệt.',
+      en: 'Comprehensive gas commerce and distribution web platform covering ordering, cylinder exchange, online payment, and dispatch across four dedicated role portals.',
+    },
+    details: {
+      vi: 'Xây dựng trọn vẹn vòng đời đơn hàng cho đại lý Gas Thành Nam: khách hàng dễ dàng chọn bình/bếp gas và thanh toán qua cổng trực tuyến, quản lý duyệt đơn và kiểm soát tồn kho bình đầy — vỏ rỗng, còn shipper nhận lộ trình giao hàng cập nhật tức thì.',
+      en: 'Covers the full order lifecycle for Gas Thanh Nam: customers browse cylinders and appliances with online checkout, managers handle approvals and full/empty cylinder inventory, and shippers coordinate live deliveries.',
+    },
+    highlights: {
+      vi: [
+        'Phân tách rõ 4 cổng nghiệp vụ: Khách hàng, Shipper, Quản lý và Quản trị hệ thống.',
+        'Quản lý quy trình đổi vỏ bình, tồn kho và hoàn tiền minh bạch.',
+        'Tích hợp thanh toán trực tuyến, kiểm soát phân quyền và nhật ký vận hành chặt chẽ.',
+      ],
+      en: [
+        'Four tailored portals for Customers, Shippers, Managers, and System Admins.',
+        'End-to-end cylinder exchange, stock tracking, and refund workflows.',
+        'Integrated online checkout, strict access ownership, and operational audit trail.',
+      ],
+    },
+    focus: { vi: 'Đặt hàng · Giao vận · Quản lý kho vỏ bình', en: 'Ordering · Dispatch · Cylinder Inventory' },
+    image: './images/projects/gas-1.jpg',
+    secondaryImage: './images/projects/gas-2.jpg',
+    imagePosition: 'top',
+    imageFit: 'contain',
+    imageBg: '#f8fafc',
+    visualTheme: 'gas',
+    repoUrl: 'https://github.com/PhatDT07',
+  },
+  {
+    id: 'web-parking',
+    number: '02',
+    title: 'Web Parking — ParkFlow Pro',
     subtitle: {
       vi: 'Nền tảng đặt chỗ & quản lý bãi đỗ xe thông minh',
       en: 'Smart Parking Reservation & Operations Platform',
@@ -285,41 +374,10 @@ export const PROJECTS: ProjectItem[] = [
       ],
     },
     focus: { vi: 'Đặt chỗ · Tính phí & Cọc · Quản lý bãi', en: 'Booking · Fee & Deposit · Lot Ops' },
+    image: './images/projects/parking.jpg',
+    imagePosition: 'bottom',
+    imageFit: 'cover',
     visualTheme: 'parking',
-    repoUrl: 'https://github.com/PhatDT07',
-  },
-  {
-    id: 'web-gas',
-    number: '02',
-    title: 'Web Gas — Gas Thành Nam',
-    subtitle: {
-      vi: 'Hệ thống đặt gas trực tuyến & điều phối giao nhận đa vai trò',
-      en: 'Online Gas Ordering & Multi-Role Delivery Ecosystem',
-    },
-    scope: 'team',
-    category: { vi: 'Thương mại điện tử · Vận hành đa vai trò', en: 'E-Commerce · Multi-Role Operations' },
-    summary: {
-      vi: 'Website thương mại và quản trị chuỗi cung ứng gas toàn diện: đặt hàng, đổi vỏ bình, thanh toán trực tuyến và điều phối giao hàng qua 4 cổng vai trò riêng biệt.',
-      en: 'Comprehensive gas commerce and distribution web platform covering ordering, cylinder exchange, online payment, and dispatch across four dedicated role portals.',
-    },
-    details: {
-      vi: 'Xây dựng trọn vẹn vòng đời đơn hàng cho đại lý Gas Thành Nam: khách hàng dễ dàng chọn bình/bếp gas và thanh toán qua cổng trực tuyến, quản lý duyệt đơn và kiểm soát tồn kho bình đầy — vỏ rỗng, còn shipper nhận lộ trình giao hàng cập nhật tức thì.',
-      en: 'Covers the full order lifecycle for Gas Thanh Nam: customers browse cylinders and appliances with online checkout, managers handle approvals and full/empty cylinder inventory, and shippers coordinate live deliveries.',
-    },
-    highlights: {
-      vi: [
-        'Phân tách rõ 4 cổng nghiệp vụ: Khách hàng, Shipper, Quản lý và Quản trị hệ thống.',
-        'Quản lý quy trình đổi vỏ bình, tồn kho và hoàn tiền minh bạch.',
-        'Tích hợp thanh toán trực tuyến, kiểm soát phân quyền và nhật ký vận hành chặt chẽ.',
-      ],
-      en: [
-        'Four tailored portals for Customers, Shippers, Managers, and System Admins.',
-        'End-to-end cylinder exchange, stock tracking, and refund workflows.',
-        'Integrated online checkout, strict access ownership, and operational audit trail.',
-      ],
-    },
-    focus: { vi: 'Đặt hàng · Giao vận · Quản lý kho vỏ bình', en: 'Ordering · Dispatch · Cylinder Inventory' },
-    visualTheme: 'gas',
     repoUrl: 'https://github.com/PhatDT07',
   },
   {
@@ -327,32 +385,36 @@ export const PROJECTS: ProjectItem[] = [
     number: '03',
     title: 'Web Smart Meet',
     subtitle: {
-      vi: 'Nền tảng đặt lịch & tổ chức cuộc họp thông minh',
-      en: 'Intelligent Meeting Scheduling & Collaboration Web App',
+      vi: 'Thu âm cuộc họp đa ngôn ngữ & tạo biên bản tự động bằng Gemini AI',
+      en: 'AI Meeting Recorder, Multilingual Transcript & Minutes Generator',
     },
-    scope: 'team',
-    category: { vi: 'Năng suất nhóm · Quản lý lịch trình', en: 'Team Productivity · Scheduling' },
+    scope: 'solo',
+    category: { vi: 'AI Web App · Trợ lý cuộc họp', en: 'AI Web App · Meeting Copilot' },
     summary: {
-      vi: 'Ứng dụng web hỗ trợ điều phối lịch họp, quản lý phòng/nhóm tham gia và theo dõi tiến độ trao đổi gọn gàng cho đội nhóm làm việc linh hoạt.',
-      en: 'Collaborative web application streamlining meeting scheduling, participant coordination, and organized session workflows for modern teams.',
+      vi: 'Thu âm trực tiếp cả tab Google Meet / Zoom / Teams lẫn micro không cần Bot, chép lời song ngữ Việt + Anh & Tiếng Nhật kèm mốc thời gian và tóm tắt biên bản bằng Gemini AI.',
+      en: 'Bot-free browser recorder capturing both Google Meet / Zoom / Teams tab audio and microphone, producing timestamped VI/EN & Japanese transcripts plus Gemini AI meeting minutes.',
     },
     details: {
-      vi: 'Smart Meet tập trung giảm ma sát khi sắp xếp cuộc họp nhóm: tạo lịch nhanh, hạn chế trùng giờ, gom gọn chương trình họp và lịch sử trao đổi vào một không gian trực quan, dễ thao tác.',
-      en: 'Smart Meet reduces friction in team scheduling by combining conflict-aware session booking, clean agendas, and structured meeting tracking in one focused workspace.',
+      vi: 'SmartMeet giải quyết bài toán ghi chép cuộc họp đa ngôn ngữ: bắt trọn âm thanh 2 phía ngay trên trình duyệt, lưu nhật ký theo mốc [MM:SS] có thể tua lại tức thì và tự động trích xuất tóm tắt, quyết định quan trọng cùng Action Items chỉ trong 1–2 giây.',
+      en: 'SmartMeet solves multilingual meeting documentation by capturing dual-channel tab + mic audio in-browser, syncing clickable [MM:SS] timelines, and generating structured summaries, decisions, and action items with Gemini AI.',
     },
     highlights: {
       vi: [
-        'Giao diện quản lý lịch họp trực quan theo ngày, tuần và nhóm tham gia.',
-        'Tối ưu quy trình mời thành viên, xác nhận tham dự và ghi chú nhanh.',
-        'Trải nghiệm mượt mà, responsive tốt trên cả máy tính lẫn thiết bị di động.',
+        'Thu trực tiếp Tab Google Meet / Zoom / Teams + Micro mà không cần mời Bot vào phòng.',
+        'Hỗ trợ nhận diện & chép lời song ngữ Việt + Anh và Tiếng Nhật kèm mốc [MM:SS].',
+        'Phân tích & sinh biên bản họp (Summary, Action Items, Decisions) bằng Gemini AI.',
       ],
       en: [
-        'Intuitive calendar and meeting-room overview across teams.',
-        'Streamlined invites, attendance confirmation, and session agendas.',
-        'Responsive interface designed for effortless desktop and mobile use.',
+        'Bot-free dual-channel capture combining browser tab audio and microphone.',
+        'Multilingual Vietnamese + English and Japanese transcription with [MM:SS] timestamps.',
+        'Instant Gemini AI minutes extracting summaries, action items, and key decisions.',
       ],
     },
-    focus: { vi: 'Đặt lịch họp · Điều phối nhóm · Không gian cộng tác', en: 'Scheduling · Coordination · Workspace' },
+    focus: { vi: 'Thu âm Tab + Mic · Đa ngôn ngữ · Gemini AI', en: 'Tab + Mic Capture · VI/EN/JP · Gemini AI' },
+    image: './images/projects/smartmeet.jpg',
+    imagePosition: 'top',
+    imageFit: 'contain',
+    imageBg: '#070b19',
     visualTheme: 'smartmeet',
     repoUrl: 'https://github.com/PhatDT07',
   },
@@ -387,6 +449,10 @@ export const PROJECTS: ProjectItem[] = [
       ],
     },
     focus: { vi: 'Hiệu ứng cuộn · Vòng xoay 3D · Lightbox nghệ thuật', en: 'Scroll Motion · 3D Carousel · Lightbox' },
+    image: './images/projects/ngoc-hien-gallery.jpg',
+    imagePosition: 'top',
+    imageFit: 'contain',
+    imageBg: '#fff7fa',
     visualTheme: 'gallery',
     repoUrl: 'https://github.com/PhatDT07',
   },
@@ -421,6 +487,10 @@ export const PROJECTS: ProjectItem[] = [
       ],
     },
     focus: { vi: 'Hoạt ảnh đa cảnh · Tương tác thổi nến · Pháo hoa', en: 'Choreographed Scenes · Candle Ritual · Finale' },
+    image: './images/projects/birthday.jpg',
+    imagePosition: 'center',
+    imageFit: 'contain',
+    imageBg: '#fffbf5',
     visualTheme: 'birthday',
     repoUrl: 'https://github.com/PhatDT07',
   },
@@ -608,13 +678,444 @@ export const FAQS: FaqItem[] = [
   },
 ];
 
+export const CASE_STUDIES: CaseStudyItem[] = [
+  {
+    id: 'cs-gas',
+    index: '01',
+    tabLabel: 'Gas Thành Nam',
+    title: {
+      vi: 'Web Gas — Hệ thống đặt gas trực tuyến & điều phối giao nhận',
+      en: 'Web Gas — Online Gas Ordering & Delivery Dispatch System',
+    },
+    context: {
+      vi: 'Dự án cá nhân Full-Stack · Thương mại & Giao vận đa vai trò',
+      en: 'Solo Full-Stack Project · Multi-Role Commerce & Delivery',
+    },
+    stackSummary: 'React · Spring Boot · REST API · JWT · MongoDB · PayOS',
+    problem: {
+      intro: {
+        vi: 'Hệ thống được xây dựng để số hóa toàn bộ quy trình bán hàng, đổi vỏ bình và giao gas tận nhà thay cho cách ghi chép sổ sách rời rạc.',
+        en: 'Built to digitize gas cylinder ordering, shell exchange, and home delivery workflows, replacing error-prone manual spreadsheets.',
+      },
+      points: {
+        vi: [
+          'Khách hàng muốn đặt bình gas trực tuyến nhanh chóng thay vì gọi điện thủ công.',
+          'Cửa hàng khó quản lý đơn hàng thủ công, dễ nhầm lẫn khi cao điểm.',
+          'Không theo dõi được trạng thái giao hàng và tiến độ của nhân viên giao nhận.',
+          'Khó quản lý tồn kho bình đầy — vỏ rỗng và các chương trình khuyến mãi, voucher.',
+        ],
+        en: [
+          'Customers need to order gas cylinders online quickly instead of placing manual phone calls.',
+          'Store operators struggle to track manual orders accurately during peak hours.',
+          'No real-time visibility into delivery status or driver progress.',
+          'Difficult to track full/empty cylinder inventory alongside promotions and vouchers.',
+        ],
+      },
+      goal: {
+        vi: 'Số hóa trọn vẹn từ bước khách đặt hàng, thanh toán đến điều phối giao nhận và quản lý kho minh bạch trên một hệ thống thống nhất.',
+        en: 'Unify customer ordering, online checkout, delivery dispatch, and transparent cylinder inventory on a single platform.',
+      },
+    },
+    requirements: {
+      roles: [
+        {
+          actor: { vi: 'Khách hàng', en: 'Customer' },
+          functions: {
+            vi: 'Đăng ký/đăng nhập, chọn bình gas, áp dụng voucher, đặt hàng và thanh toán trực tuyến.',
+            en: 'Register/login, browse gas cylinders, apply vouchers, place orders, and pay online.',
+          },
+        },
+        {
+          actor: { vi: 'Quản trị viên', en: 'Admin' },
+          functions: {
+            vi: 'Quản lý danh mục sản phẩm, tồn kho bình/vỏ, chương trình voucher và phân quyền tài khoản.',
+            en: 'Manage product catalog, cylinder stock, voucher campaigns, and user roles.',
+          },
+        },
+        {
+          actor: { vi: 'Quản lý & Giao hàng', en: 'Staff & Shipper' },
+          functions: {
+            vi: 'Duyệt đơn hàng, phân công chuyến giao, cập nhật trạng thái giao nhận và thu hồi vỏ bình.',
+            en: 'Approve orders, assign delivery batches, update delivery status, and collect empty shells.',
+          },
+        },
+        {
+          actor: { vi: 'Hệ thống', en: 'System' },
+          functions: {
+            vi: 'Tự động tính tổng tiền, kiểm tra điều kiện voucher, lưu lịch sử giá mua và kiểm soát quyền sở hữu.',
+            en: 'Calculate totals, validate voucher rules, store price snapshots, and enforce ownership checks.',
+          },
+        },
+      ],
+      rules: {
+        vi: [
+          'Đơn hàng bắt buộc phải có ít nhất một sản phẩm hợp lệ và số lượng dương.',
+          'Không thể xác nhận hoặc chuyển giao đối với đơn hàng đã bị hủy.',
+          'Voucher phải còn hạn sử dụng, còn lượt dùng và đáp ứng giá trị đơn tối thiểu mới được áp dụng.',
+          'Chỉ chủ sở hữu đơn hàng hoặc tài khoản đúng vai trò mới được xem chi tiết thanh toán và giao nhận.',
+        ],
+        en: [
+          'Every order must contain at least one valid product with a positive quantity.',
+          'Canceled orders cannot be confirmed or dispatched for delivery.',
+          'Vouchers must be active, within usage limits, and meet minimum spend thresholds.',
+          'Only the order owner or authorized roles can inspect payment and delivery records.',
+        ],
+      },
+    },
+    architecture: {
+      overview: {
+        vi: 'Tách biệt giao diện React với tầng REST API trên Spring Boot, xác thực qua JWT và kiểm soát dữ liệu tập trung bằng DTO trước khi lưu vào MongoDB.',
+        en: 'Clean separation between the React client and Spring Boot REST APIs, secured via JWT and strict DTO validation before persisting to MongoDB.',
+      },
+      nodes: [
+        {
+          layer: { vi: 'GIAO DIỆN NGƯỜI DÙNG', en: 'CLIENT INTERFACE' },
+          title: { vi: 'React Frontend', en: 'React Frontend' },
+          detail: {
+            vi: '4 cổng vai trò: Khách hàng, Giao hàng, Quản lý, Quản trị',
+            en: '4 role portals: Customer, Shipper, Manager, Admin',
+          },
+        },
+        {
+          layer: { vi: 'GIAO TIẾP & BẢO MẬT', en: 'API & SECURITY' },
+          title: { vi: 'REST API & JWT', en: 'REST API & JWT' },
+          detail: {
+            vi: 'Xác thực token JWT, kiểm tra DTO và quyền sở hữu',
+            en: 'JWT authentication, DTO validation & ownership guards',
+          },
+        },
+        {
+          layer: { vi: 'XỬ LÝ NGHIỆP VỤ', en: 'BUSINESS LOGIC' },
+          title: { vi: 'Spring Boot Services', en: 'Spring Boot Services' },
+          detail: {
+            vi: 'Xử lý đơn hàng, tồn kho vỏ bình, voucher & thanh toán',
+            en: 'Order lifecycle, cylinder stock, vouchers & checkout',
+          },
+        },
+        {
+          layer: { vi: 'LƯU TRỮ DỮ LIỆU', en: 'DATA & PAYMENT' },
+          title: { vi: 'MongoDB & PayOS', en: 'MongoDB & PayOS' },
+          detail: {
+            vi: 'Lưu chứng từ đơn hàng, snapshot giá & cổng thanh toán',
+            en: 'Persist order records, price snapshots & PayOS gateway',
+          },
+        },
+      ],
+      communication: {
+        vi: [
+          'Giao diện React gửi yêu cầu kèm mã JWT và dữ liệu đầu vào tới REST API trên Spring Boot.',
+          'Tầng điều phối xác thực danh tính, kiểm tra quyền sở hữu (chống xem chéo đơn hàng) rồi chuyển vào tầng xử lý nghiệp vụ.',
+          'Tầng dịch vụ gom truy vấn theo lô (Batch Query) thay vì lặp từng dòng, đồng bộ trạng thái thanh toán PayOS và lưu vào MongoDB.',
+        ],
+        en: [
+          'The React client sends authenticated requests with JWT headers and validated payloads to Spring Boot REST endpoints.',
+          'The API layer verifies identity and resource ownership before delegating to domain services.',
+          'Services execute batched MongoDB queries to avoid N+1 bottlenecks and synchronize payment states with PayOS.',
+        ],
+      },
+    },
+    businessFlow: {
+      scenario: {
+        vi: 'Khách hàng đặt một bình gas',
+        en: 'Customer places a gas cylinder order',
+      },
+      steps: [
+        {
+          actor: { vi: 'Khách hàng', en: 'Customer' },
+          action: {
+            vi: 'Chọn bình gas, nhập địa chỉ giao hàng, áp dụng mã voucher (nếu có) và bấm đặt hàng.',
+            en: 'Select gas cylinder, enter delivery address, apply an optional voucher, and submit order.',
+          },
+        },
+        {
+          actor: { vi: 'Backend xử lý', en: 'Backend Validation' },
+          action: {
+            vi: 'Kiểm tra tồn kho sản phẩm, tính lại tổng tiền, xác thực điều kiện voucher và khởi tạo thanh toán.',
+            en: 'Verify product stock, recalculate pricing, validate voucher eligibility, and initiate checkout.',
+          },
+        },
+        {
+          actor: { vi: 'Cơ sở dữ liệu', en: 'Database Persistence' },
+          action: {
+            vi: 'Lưu đơn hàng kèm giá tại thời điểm mua (Snapshot) vào MongoDB và cập nhật số lượng kho.',
+            en: 'Persist order with immutable price snapshots in MongoDB and deduct inventory counts.',
+          },
+        },
+        {
+          actor: { vi: 'Tạo đơn thành công', en: 'Order Created' },
+          action: {
+            vi: 'Đơn hàng được tạo thành công, gửi điều phối tới nhân viên giao hàng và cập nhật trạng thái từng chặng.',
+            en: 'Order confirmed, dispatched to delivery staff, and tracked across every fulfillment stage.',
+          },
+        },
+      ],
+    },
+    decisions: [
+      {
+        topic: { vi: 'Backend', en: 'Backend Framework' },
+        decision: { vi: 'Spring Boot', en: 'Spring Boot' },
+        reason: {
+          vi: 'Hệ sinh thái Java ổn định, phân tầng rõ ràng và hỗ trợ bảo mật chặt chẽ.',
+          en: 'Mature Java ecosystem with clean layered architecture and strong security support.',
+        },
+      },
+      {
+        topic: { vi: 'Giao tiếp API', en: 'API Design' },
+        decision: { vi: 'REST API + DTO', en: 'REST API + DTO' },
+        reason: {
+          vi: 'Dễ tích hợp frontend và ẩn hoàn toàn trường nhạy cảm khỏi Entity thô.',
+          en: 'Clean frontend integration while preventing sensitive Entity fields from leaking.',
+        },
+      },
+      {
+        topic: { vi: 'Xác thực & Phân quyền', en: 'Auth & Security' },
+        decision: { vi: 'JWT + Kiểm tra chủ sở hữu', en: 'JWT + Ownership Guard' },
+        reason: {
+          vi: 'Xác thực từng request và chặn truy cập chéo dữ liệu đơn hàng/thanh toán.',
+          en: 'Stateless request verification and strict protection against IDOR access.',
+        },
+      },
+      {
+        topic: { vi: 'Cơ sở dữ liệu', en: 'Database' },
+        decision: { vi: 'MongoDB + Truy vấn theo lô', en: 'MongoDB + Batch Loading' },
+        reason: {
+          vi: 'Linh hoạt với cấu trúc dữ liệu đơn hàng hiện tại và giảm truy vấn N+1 khi tải danh sách.',
+          en: 'Flexible schema for evolving order catalogs paired with batched lookups to curb N+1.',
+        },
+      },
+      {
+        topic: { vi: 'Toàn vẹn hóa đơn', en: 'Price Integrity' },
+        decision: { vi: 'Lưu Snapshot giá mua', en: 'Order Price Snapshots' },
+        reason: {
+          vi: 'Giữ lịch sử hóa đơn chính xác tuyệt đối kể cả khi giá bán gas thay đổi sau này.',
+          en: 'Keeps historical invoices immutable even when catalog gas prices change later.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'cs-parking',
+    index: '02',
+    tabLabel: 'Web Parking',
+    title: {
+      vi: 'Web Parking — Nền tảng đặt chỗ & vận hành bãi đỗ xe thông minh',
+      en: 'Web Parking — Smart Parking Reservation & Operations Platform',
+    },
+    context: {
+      vi: 'Dự án nhóm Ứng dụng Web · Đặt chỗ & Vận hành bãi đỗ xe',
+      en: 'Team Web Application · Smart Parking Reservation & Operations',
+    },
+    stackSummary: 'React · TypeScript · REST API · JWT · Cơ sở dữ liệu SQL',
+    problem: {
+      intro: {
+        vi: 'Hệ thống giải quyết tình trạng ùn tắc khi tìm chỗ đỗ giờ cao điểm và thiếu minh bạch trong tính phí, đặt cọc tại các bãi giữ xe truyền thống.',
+        en: 'Solves peak-hour spot hunting delays and inconsistent fee/deposit handling in traditional parking operations.',
+      },
+      points: {
+        vi: [
+          'Tài xế mất nhiều thời gian chạy vòng tìm chỗ trống vào khung giờ cao điểm.',
+          'Chủ bãi xe thường gặp tình trạng giữ chỗ ảo (khách đặt nhưng không tới).',
+          'Cách tính phí gửi xe và khoản tiền cọc thủ công dễ gây nhầm lẫn, thiếu minh bạch.',
+          'Khó theo dõi công suất khu vực Zone A/B và lịch sử xe ra vào theo thời gian thực.',
+        ],
+        en: [
+          'Drivers waste time circling parking lots searching for open spots at peak hours.',
+          'Lot operators face frequent no-shows from unverified spot reservations.',
+          'Manual fee and deposit estimates lack transparency and consistency.',
+          'Hard to track live Zone A/B capacity and entry/exit logs in real time.',
+        ],
+      },
+      goal: {
+        vi: 'Giúp tài xế xem sơ đồ ô trống trực quan, biết trước chi phí & tiền cọc, đồng thời hỗ trợ chủ bãi kiểm soát lịch đặt và lượt ra vào chính xác.',
+        en: 'Provide live slot maps with transparent fee/deposit previews for drivers while giving operators accurate gate and occupancy control.',
+      },
+    },
+    requirements: {
+      roles: [
+        {
+          actor: { vi: 'Tài xế', en: 'Driver' },
+          functions: {
+            vi: 'Tìm bãi đỗ, xem ô trống Zone A/B, chọn khung giờ, đặt chỗ và thanh toán tiền cọc.',
+            en: 'Search lots, view live Zone A/B availability, choose time windows, book spots, and pay deposits.',
+          },
+        },
+        {
+          actor: { vi: 'Quản trị bãi xe', en: 'Lot Admin' },
+          functions: {
+            vi: 'Cấu hình sơ đồ ô đỗ, đơn giá theo giờ, theo dõi công suất bãi và doanh thu.',
+            en: 'Configure parking bay maps, hourly pricing tiers, live occupancy, and revenue metrics.',
+          },
+        },
+        {
+          actor: { vi: 'Nhân viên cổng bãi', en: 'Gate Staff' },
+          functions: {
+            vi: 'Quét mã check-in khi xe vào, đối soát tiền cọc và xác nhận xe rời bãi.',
+            en: 'Scan check-in passes at entry, reconcile deposits, and confirm vehicle exit.',
+          },
+        },
+        {
+          actor: { vi: 'Hệ thống', en: 'System' },
+          functions: {
+            vi: 'Khóa trùng khung giờ đặt chỗ, tự động tính phí ước tính + cọc 50% và giải phóng ô khi hoàn tất.',
+            en: 'Lock conflicting time slots, compute estimated fee + 50% deposit, and release bays upon checkout.',
+          },
+        },
+      ],
+      rules: {
+        vi: [
+          'Không cho phép hai tài xế đặt cùng một vị trí ô đỗ trong khung giờ giao nhau.',
+          'Đơn đặt chỗ chỉ chuyển sang trạng thái Đã đặt sau khi tính đủ phí ước tính và khoản cọc 50%.',
+          'Không thể check-in đối với đơn đặt chỗ đã hủy hoặc đã quá thời gian giữ chỗ quy định.',
+          'Khi xe rời bãi, tiền cọc được khấu trừ trực tiếp vào tổng hóa đơn và ô đỗ tự động chuyển về Trống.',
+        ],
+        en: [
+          'Two drivers cannot reserve the same bay across overlapping time windows.',
+          'Reservations transition to Reserved only after estimated fee and 50% deposit confirmation.',
+          'Canceled or expired reservations cannot be checked in at the gate.',
+          'On vehicle exit, the upfront deposit deducts from total checkout fees and frees the bay.',
+        ],
+      },
+    },
+    architecture: {
+      overview: {
+        vi: 'Kiến trúc client-server rõ ràng giữa ứng dụng React + TypeScript và dịch vụ REST API quản lý khóa trạng thái ô đỗ cùng bộ tính phí đặt cọc.',
+        en: 'Clear client-server architecture connecting a React + TypeScript UI to REST API services handling slot state locking and pricing rules.',
+      },
+      nodes: [
+        {
+          layer: { vi: 'GIAO DIỆN ĐẶT CHỖ', en: 'BOOKING INTERFACE' },
+          title: { vi: 'React + TypeScript', en: 'React + TypeScript' },
+          detail: {
+            vi: 'Sơ đồ ô đỗ Zone A/B & bảng ước tính chi phí trực quan',
+            en: 'Visual Zone A/B bay map & real-time fee estimator',
+          },
+        },
+        {
+          layer: { vi: 'CỔNG API & XÁC THỰC', en: 'API & AUTH' },
+          title: { vi: 'REST API & JWT', en: 'REST API & JWT' },
+          detail: {
+            vi: 'Phân tách luồng Tài xế, Nhân viên cổng và Quản trị bãi',
+            en: 'Separates Driver, Gate Staff, and Admin permissions',
+          },
+        },
+        {
+          layer: { vi: 'ĐIỀU PHỐI & TÍNH PHÍ', en: 'BOOKING ENGINE' },
+          title: { vi: 'Quản lý khóa ô & Phí', en: 'Slot Lock & Pricing' },
+          detail: {
+            vi: 'Kiểm tra xung đột khung giờ & trích cọc 50% minh bạch',
+            en: 'Time-window conflict checks & transparent 50% deposits',
+          },
+        },
+        {
+          layer: { vi: 'LƯU TRỮ & ĐỐI SOÁT', en: 'STORAGE & GATE' },
+          title: { vi: 'Cơ sở dữ liệu SQL', en: 'Relational SQL DB' },
+          detail: {
+            vi: 'Lưu trạng thái ô đỗ, mã check-in & nhật ký ra/vào',
+            en: 'Stores bay states, check-in passes & gate logs',
+          },
+        },
+      ],
+      communication: {
+        vi: [
+          'Giao diện gửi truy vấn trạng thái ô đỗ theo khung giờ để cập nhật sơ đồ Zone A/B chính xác.',
+          'Khi tài xế xác nhận đặt chỗ, API kiểm tra giao nhau khung giờ và tính toán phí ước tính cùng tiền cọc.',
+          'Cơ sở dữ liệu khóa trạng thái ô sang Đã đặt (Reserved), sinh mã check-in và đồng bộ tức thì cho nhân viên cổng.',
+        ],
+        en: [
+          'The UI queries bay availability by time window to render accurate Zone A/B occupancy maps.',
+          'On submission, APIs validate non-overlapping time windows and calculate estimated fees plus deposits.',
+          'Database locks the bay as Reserved, issues a gate pass, and updates operator dashboards immediately.',
+        ],
+      },
+    },
+    businessFlow: {
+      scenario: {
+        vi: 'Tài xế đặt trước một vị trí đỗ xe',
+        en: 'Driver reserves a parking bay ahead of time',
+      },
+      steps: [
+        {
+          actor: { vi: 'Tài xế', en: 'Driver' },
+          action: {
+            vi: 'Xem sơ đồ Zone A/B, chọn ô còn trống cùng khung giờ dự kiến gửi xe và nhấn đặt chỗ.',
+            en: 'Inspect Zone A/B map, pick an open bay and time window, and submit reservation.',
+          },
+        },
+        {
+          actor: { vi: 'Backend xử lý', en: 'Backend Check' },
+          action: {
+            vi: 'Kiểm tra xung đột lịch đặt cùng khung giờ, tính tổng phí ước tính và mức cọc 50%.',
+            en: 'Validate against overlapping bookings and compute estimated total fee plus 50% deposit.',
+          },
+        },
+        {
+          actor: { vi: 'Cơ sở dữ liệu', en: 'Database Lock' },
+          action: {
+            vi: 'Lưu đơn đặt chỗ, khóa trạng thái ô đỗ sang Đã đặt và cấp mã xác nhận check-in.',
+            en: 'Persist reservation, lock bay status to Reserved, and generate a gate check-in pass.',
+          },
+        },
+        {
+          actor: { vi: 'Check-in & Hoàn tất', en: 'Check-in & Exit' },
+          action: {
+            vi: 'Nhân viên cổng xác nhận xe vào bãi, khấu trừ tiền cọc khi thanh toán và giải phóng ô về Trống.',
+            en: 'Gate staff verifies vehicle arrival, deducts deposit at exit, and releases the bay.',
+          },
+        },
+      ],
+    },
+    decisions: [
+      {
+        topic: { vi: 'Giao diện người dùng', en: 'Frontend Stack' },
+        decision: { vi: 'React + TypeScript', en: 'React + TypeScript' },
+        reason: {
+          vi: 'Cập nhật trạng thái sơ đồ ô đỗ mượt mà và kiểm soát chặt chẽ kiểu dữ liệu đặt chỗ.',
+          en: 'Responsive visual map updates paired with strict reservation type safety.',
+        },
+      },
+      {
+        topic: { vi: 'Giao tiếp hệ thống', en: 'API Protocol' },
+        decision: { vi: 'REST API', en: 'REST API' },
+        reason: {
+          vi: 'Chuẩn hóa luồng đặt chỗ, check-in cổng bãi và thống kê công suất bãi xe.',
+          en: 'Standardizes endpoints across booking, gate check-in, and capacity reporting.',
+        },
+      },
+      {
+        topic: { vi: 'Chống đặt trùng ô', en: 'Concurrency Guard' },
+        decision: { vi: 'Khóa theo khung giờ', en: 'Time-Slot State Lock' },
+        reason: {
+          vi: 'Đảm bảo hai tài xế không bao giờ giữ cùng một vị trí đỗ vào khung giờ giao nhau.',
+          en: 'Prevents double-booking the same physical bay during overlapping windows.',
+        },
+      },
+      {
+        topic: { vi: 'Chính sách cọc', en: 'Pricing Engine' },
+        decision: { vi: 'Phí ước tính + Cọc 50%', en: 'Fee Estimate + 50% Deposit' },
+        reason: {
+          vi: 'Giảm tỷ lệ giữ chỗ ảo, minh bạch chi phí từ đầu và trừ thẳng vào hóa đơn cuối.',
+          en: 'Minimizes no-shows, clarifies upfront cost, and deducts cleanly at checkout.',
+        },
+      },
+      {
+        topic: { vi: 'Cơ sở dữ liệu', en: 'Database' },
+        decision: { vi: 'Cơ sở dữ liệu quan hệ (SQL)', en: 'Relational SQL DB' },
+        reason: {
+          vi: 'Bảo đảm tính nhất quán giao dịch khi khóa ô đỗ và đối soát hóa đơn ra vào bãi.',
+          en: 'Guarantees transactional consistency for slot locks and financial reconciliation.',
+        },
+      },
+    ],
+  },
+];
+
 export const UI_COPY = {
   nav: {
     about: { vi: 'Giới thiệu', en: 'About' },
     skills: { vi: 'Kỹ năng', en: 'Skills' },
     projects: { vi: 'Dự án', en: 'Projects' },
-    journey: { vi: 'Hành trình', en: 'Journey' },
-    focus: { vi: 'Thế mạnh', en: 'Focus' },
+    caseStudies: { vi: 'Phân tích dự án', en: 'Case Studies' },
+    experience: { vi: 'Kinh nghiệm', en: 'Experience' },
     contact: { vi: 'Liên hệ', en: 'Contact' },
   },
   hero: {
@@ -623,6 +1124,12 @@ export const UI_COPY = {
     copyEmail: { vi: 'Sao chép Email', en: 'Copy Email' },
     copied: { vi: 'Đã sao chép!', en: 'Copied!' },
     portraitCaption: { vi: 'CHÂN DUNG · SẼ CẬP NHẬT ẢNH THẬT', en: 'PORTRAIT · READY FOR PHOTO' },
+    lanyardHint: {
+      vi: 'Kéo để đung đưa · Click 1 lần để lật thẻ',
+      en: 'Drag to swing · Click once to flip',
+    },
+    flipBadge: { vi: 'Lật thẻ', en: 'Flip pass' },
+    backHeadline: { vi: 'THÔNG TIN KỸ SƯ', en: 'ENGINEER CREDENTIALS' },
   },
   skills: {
     eyebrow: { vi: 'BỘ KỸ NĂNG', en: 'CAPABILITY MATRIX' },
@@ -633,9 +1140,6 @@ export const UI_COPY = {
   projects: {
     eyebrow: { vi: 'DỰ ÁN TIÊU BIỂU', en: 'SELECTED WORKS' },
     title: { vi: 'Kiến tạo sản phẩm', en: 'Building Products' },
-    filterAll: { vi: 'Tất cả', en: 'All' },
-    filterTeam: { vi: 'Dự án nhóm', en: 'Team Projects' },
-    filterSolo: { vi: 'Dự án cá nhân', en: 'Solo Projects' },
     badgeTeam: { vi: 'Dự án nhóm', en: 'Team Project' },
     badgeSolo: { vi: 'Dự án cá nhân', en: 'Solo Project' },
     specScope: { vi: 'HÌNH THỨC', en: 'COLLABORATION' },
@@ -644,25 +1148,38 @@ export const UI_COPY = {
     viewDetails: { vi: 'Xem chi tiết', en: 'Inspect Overview' },
     visitGithub: { vi: 'Xem trên GitHub', en: 'View on GitHub' },
     drawerHighlights: { vi: 'Điểm nổi bật của sản phẩm', en: 'Key Product Highlights' },
-    photoSlotHint: {
-      vi: 'Khung minh họa giao diện · Sẵn sàng thay bằng ảnh chụp sản phẩm thật',
-      en: 'Architectural UI preview · Ready for live product screenshots',
+  },
+  caseStudies: {
+    eyebrow: { vi: 'PHÂN TÍCH HỆ THỐNG', en: 'SYSTEM DEEP DIVES' },
+    title: { vi: 'Phân tích dự án', en: 'Case Studies' },
+    subtitle: {
+      vi: 'Chọn dự án và từng mục bên dưới để xem rõ bài toán, phân tích yêu cầu, kiến trúc hệ thống, luồng nghiệp vụ và quyết định kỹ thuật.',
+      en: 'Select a project and section tab below to inspect the problem statement, requirements, system architecture, business flow, and technical decisions.',
     },
+    caseBadge: { vi: 'DỰ ÁN', en: 'CASE' },
+    tabProblem: { vi: 'Bài toán', en: 'Problem Statement' },
+    tabRequirements: { vi: 'Phân tích yêu cầu', en: 'Requirements' },
+    tabArchitecture: { vi: 'Kiến trúc hệ thống', en: 'Architecture' },
+    tabFlow: { vi: 'Luồng nghiệp vụ', en: 'Business Flow' },
+    tabDecisions: { vi: 'Quyết định kỹ thuật', en: 'Technical Decisions' },
+    problemGoal: { vi: 'MỤC TIÊU HỆ THỐNG', en: 'SYSTEM GOAL' },
+    rolesHeading: { vi: 'PHÂN TÁCH CHỨC NĂNG THEO ĐỐI TƯỢNG', en: 'ROLE & CAPABILITY MATRIX' },
+    colActor: { vi: 'Đối tượng', en: 'Actor' },
+    colFunctions: { vi: 'Chức năng chính', en: 'Core Functions' },
+    businessRules: { vi: 'QUY TẮC NGHIỆP VỤ', en: 'BUSINESS RULES' },
+    commTitle: { vi: 'CÁCH CÁC THÀNH PHẦN GIAO TIẾP', en: 'COMPONENT COMMUNICATION' },
+    scenarioLabel: { vi: 'KỊCH BẢN MINH HỌA', en: 'EXAMPLE SCENARIO' },
+    colTopic: { vi: 'Vấn đề', en: 'Concern' },
+    colDecision: { vi: 'Quyết định', en: 'Decision' },
+    colReason: { vi: 'Lý do', en: 'Rationale' },
+    prevPart: { vi: 'Phần trước', en: 'Previous' },
+    nextPart: { vi: 'Phần tiếp theo', en: 'Next' },
   },
   journey: {
     eyebrow: { vi: 'HÀNH TRÌNH', en: 'THE JOURNEY' },
     title: { vi: 'Kinh nghiệm', en: 'Experience' },
     educationTitle: { vi: 'Học vấn', en: 'Education' },
     certificationsTitle: { vi: 'Chứng chỉ', en: 'Certifications' },
-  },
-  focus: {
-    eyebrow: { vi: 'NĂNG LỰC CỐT LÕI', en: 'CORE CAPABILITIES' },
-    title: { vi: 'Thế mạnh', en: 'What I Build' },
-  },
-  faq: {
-    eyebrow: { vi: 'TRƯỚC KHI NHẮN', en: 'BEFORE WE TALK' },
-    title: { vi: 'Hỏi đáp', en: 'FAQ' },
-    subtitle: { vi: 'Năm câu hỏi nhanh thường được trao đổi.', en: 'Five quick answers before we connect.' },
   },
   contact: {
     eyebrow: { vi: 'BƯỚC TIẾP THEO', en: 'NEXT STEP' },

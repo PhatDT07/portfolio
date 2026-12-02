@@ -151,6 +151,53 @@ export function SkillsLedger({ lang }: SkillsLedgerProps) {
     };
   }, [selectedGroup]);
 
+  // Row-by-row staggered scroll reveal as each individual skill enters viewport
+  useEffect(() => {
+    const rows = Array.from(document.querySelectorAll<HTMLLIElement>('[data-skill-row]'));
+    if (!rows.length) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || typeof IntersectionObserver === 'undefined') {
+      rows.forEach((r) => r.classList.add('is-visible'));
+      return;
+    }
+
+    const timeouts: number[] = [];
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entering = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => {
+            const idxA = Number((a.target as HTMLElement).dataset.skillRow ?? 0);
+            const idxB = Number((b.target as HTMLElement).dataset.skillRow ?? 0);
+            return idxA - idxB;
+          });
+
+        entering.forEach((entry, order) => {
+          const el = entry.target as HTMLElement;
+          observer.unobserve(el);
+          const id = window.setTimeout(() => {
+            el.classList.add('is-visible');
+          }, order * 55);
+          timeouts.push(id);
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -48px 0px' },
+    );
+
+    rows.forEach((row) => {
+      if (!row.classList.contains('is-visible')) {
+        observer.observe(row);
+      }
+    });
+
+    return () => {
+      observer.disconnect();
+      timeouts.forEach((id) => window.clearTimeout(id));
+    };
+  }, [selectedGroup]);
+
   return (
     <section
       id="skills"
@@ -238,14 +285,14 @@ export function SkillsLedger({ lang }: SkillsLedgerProps) {
           )}
 
           {visibleGroups.map((group) => (
-            <div key={group.id} className="reveal">
-              <div className="flex items-center justify-between mb-4">
+            <div key={group.id}>
+              <div className="reveal flex items-center justify-between mb-4">
                 <h3 className="eyebrow m-0">{group.title[lang]}</h3>
                 <span
                   className="font-mono-tab text-[0.7rem] tracking-widest"
                   style={{ color: 'var(--ink-400)' }}
                 >
-                  {String(group.items.length).padStart(2, '0')} ITEMS
+                  {String(group.items.length).padStart(2, '0')} {lang === 'vi' ? 'MỤC' : 'ITEMS'}
                 </span>
               </div>
 
@@ -259,7 +306,7 @@ export function SkillsLedger({ lang }: SkillsLedgerProps) {
                   <li
                     key={item.index}
                     data-skill-row={item.index}
-                    className="group relative grid grid-cols-[52px_1fr_auto] sm:grid-cols-[64px_minmax(0,1fr)_auto_44px] items-center gap-4 py-4 sm:py-5 px-2 sm:px-3 border-b transition-colors duration-200"
+                    className="skill-row-reveal group relative grid grid-cols-[52px_1fr_auto] sm:grid-cols-[64px_minmax(0,1fr)_auto_44px] items-center gap-4 py-4 sm:py-5 px-2 sm:px-3 border-b"
                     style={{
                       borderColor: isHovered ? 'var(--accent)' : 'var(--hairline)',
                       backgroundColor: isHovered ? 'var(--accent-dim)' : 'transparent',

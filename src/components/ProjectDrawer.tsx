@@ -61,7 +61,7 @@ export function ProjectDrawer({ project, lang, onClose }: ProjectDrawerProps) {
                 className="font-mono-tab text-xs tracking-widest"
                 style={{ color: 'var(--accent)' }}
               >
-                PROJECT {project.number}
+                {lang === 'vi' ? 'DỰ ÁN' : 'PROJECT'} {project.number}
               </span>
               <span
                 className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[3px] border font-mono-tab text-[0.65rem] tracking-[0.12em] uppercase"
@@ -92,7 +92,7 @@ export function ProjectDrawer({ project, lang, onClose }: ProjectDrawerProps) {
 
           {/* Preview Visual */}
           <div className="mb-7">
-            <ProjectVisualPlate project={project} imageUrl={project.image} />
+            <ProjectVisualPlate project={project} imageUrl={project.image} disableUnfold />
           </div>
 
           {/* Title & Description */}
@@ -152,7 +152,7 @@ export function ProjectDrawer({ project, lang, onClose }: ProjectDrawerProps) {
             </a>
           )}
           <span className="font-mono-tab text-xs" style={{ color: 'var(--ink-400)' }}>
-            ESC TO CLOSE
+            {lang === 'vi' ? 'NHẤN ESC ĐỂ ĐÓNG' : 'ESC TO CLOSE'}
           </span>
         </div>
       </div>

@@ -91,8 +91,17 @@ export function CommandPalette({
         action: () => jump('portfolio'),
       },
       {
+        id: 'nav-case-studies',
+        label: UI_COPY.nav.caseStudies[lang],
+        group: lang === 'vi' ? 'ĐIỀU HƯỚNG' : 'NAVIGATION',
+        keywords:
+          'case studies system design architecture gas parking phan tich du an bai toan yeu cau kien truc luong quyet dinh',
+        icon: <ArrowRight className="w-4 h-4" />,
+        action: () => jump('case-studies'),
+      },
+      {
         id: 'nav-journey',
-        label: UI_COPY.nav.journey[lang],
+        label: UI_COPY.nav.experience[lang],
         group: lang === 'vi' ? 'ĐIỀU HƯỚNG' : 'NAVIGATION',
         keywords: 'experience fpt software rbac education certs kinh nghiem hoc van',
         icon: <ArrowRight className="w-4 h-4" />,
@@ -111,10 +120,10 @@ export function CommandPalette({
         label:
           theme === 'dark'
             ? lang === 'vi'
-              ? 'Chuyển sang giao diện Sáng (Light Mode)'
+              ? 'Chuyển sang giao diện Sáng'
               : 'Switch to Light Mode'
             : lang === 'vi'
-            ? 'Chuyển sang giao diện Tối (Dark Mode)'
+            ? 'Chuyển sang giao diện Tối'
             : 'Switch to Dark Mode',
         group: lang === 'vi' ? 'TÙY CHỈNH' : 'PREFERENCES',
         keywords: 'theme dark light sang toi',
@@ -128,8 +137,8 @@ export function CommandPalette({
         id: 'act-lang',
         label:
           lang === 'vi'
-            ? 'Switch language to English (EN)'
-            : 'Chuyển ngôn ngữ sang Tiếng Việt (VI)',
+            ? 'Chuyển sang Tiếng Anh (EN)'
+            : 'Switch language to Vietnamese (VI)',
         group: lang === 'vi' ? 'TÙY CHỈNH' : 'PREFERENCES',
         keywords: 'language english vietnamese vi en ngon ngu',
         icon: <Globe className="w-4 h-4" />,

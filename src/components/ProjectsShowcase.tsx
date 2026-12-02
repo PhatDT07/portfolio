@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { ArrowUpRight, Eye, User, Users } from 'lucide-react';
 import { Lang, PROJECTS, ProjectItem, UI_COPY } from '../data/portfolioData';
 import { ProjectVisualPlate } from './ProjectVisualPlate';
@@ -9,16 +8,6 @@ interface ProjectsShowcaseProps {
 }
 
 export function ProjectsShowcase({ lang, onSelectProject }: ProjectsShowcaseProps) {
-  const [scopeFilter, setScopeFilter] = useState<'all' | 'team' | 'solo'>('all');
-
-  const teamCount = PROJECTS.filter((p) => p.scope === 'team').length;
-  const soloCount = PROJECTS.filter((p) => p.scope === 'solo').length;
-
-  const filtered =
-    scopeFilter === 'all'
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.scope === scopeFilter);
-
   return (
     <section
       id="portfolio"
@@ -29,77 +18,49 @@ export function ProjectsShowcase({ lang, onSelectProject }: ProjectsShowcaseProp
       }}
     >
       <div className="shell">
-        {/* Section Header + Scope Filter */}
-        <div className="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
-          <div>
-            <div className="section-bar" />
-            <span className="eyebrow block mb-3">{UI_COPY.projects.eyebrow[lang]}</span>
-            <h2
-              className="font-display display-safe m-0"
-              style={{
-                fontSize: 'clamp(2.8rem, 5.2vw, 4.75rem)',
-                color: 'var(--ink-50)',
-              }}
-            >
-              {UI_COPY.projects.title[lang]}
-            </h2>
-          </div>
-
-          {/* Team vs Solo Filter */}
-          <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter projects by team or solo">
-            {[
-              { id: 'all' as const, label: `${UI_COPY.projects.filterAll[lang]} (0${PROJECTS.length})` },
-              { id: 'team' as const, label: `${UI_COPY.projects.filterTeam[lang]} (0${teamCount})` },
-              { id: 'solo' as const, label: `${UI_COPY.projects.filterSolo[lang]} (0${soloCount})` },
-            ].map((tab) => {
-              const active = scopeFilter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setScopeFilter(tab.id)}
-                  className="px-3.5 py-2 text-xs font-mono-tab tracking-wider rounded-[3px] border cursor-pointer transition-colors"
-                  style={{
-                    borderColor: active ? 'var(--accent)' : 'var(--hairline-strong)',
-                    backgroundColor: active ? 'var(--accent-dim)' : 'transparent',
-                    color: active ? 'var(--accent)' : 'var(--ink-300)',
-                  }}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
+        {/* Section Header */}
+        <div className="reveal mb-16">
+          <div className="section-bar" />
+          <span className="eyebrow block mb-3">{UI_COPY.projects.eyebrow[lang]}</span>
+          <h2
+            className="font-display display-safe m-0"
+            style={{
+              fontSize: 'clamp(2.8rem, 5.2vw, 4.75rem)',
+              color: 'var(--ink-50)',
+            }}
+          >
+            {UI_COPY.projects.title[lang]}
+          </h2>
         </div>
 
         {/* Editorial Numbered Project Plates */}
         <div className="space-y-24 md:space-y-32">
-          {filtered.map((project, idx) => {
-            const isFeaturedDiptych = scopeFilter === 'all' && idx === 0;
+          {PROJECTS.map((project, idx) => {
+            const isFeaturedDiptych = idx === 0;
             const flipSplit = idx % 2 === 1;
 
             if (isFeaturedDiptych) {
               return (
-                <article key={project.id} className="reveal group">
+                <article key={project.id} className="group">
                   {/* Full-width 2-image Diptych */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-9">
                     <ProjectVisualPlate
                       project={project}
                       variant="primary"
                       imageUrl={project.image}
+                      unfoldDelayMs={0}
                     />
                     <ProjectVisualPlate
                       project={project}
                       variant="secondary"
                       imageUrl={project.secondaryImage}
+                      unfoldDelayMs={140}
                     />
                   </div>
 
                   {/* Editorial 2-Column Footer */}
                   <div
-                    className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-2 items-start"
+                    className="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-2 items-start"
                   >
                     <div className="lg:col-span-6">
                       <div className="flex items-baseline gap-4 mb-2">
@@ -170,13 +131,13 @@ export function ProjectsShowcase({ lang, onSelectProject }: ProjectsShowcaseProp
             return (
               <article
                 key={project.id}
-                className="reveal group pt-12 border-t"
+                className="group pt-12 border-t"
                 style={{ borderColor: 'var(--hairline)' }}
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-12 items-center">
                   {/* Text & Spec Ledger Column */}
                   <div
-                    className={`lg:col-span-6 ${
+                    className={`reveal lg:col-span-6 ${
                       flipSplit ? 'lg:order-1' : 'lg:order-2'
                     }`}
                   >
@@ -271,17 +232,6 @@ export function ProjectsShowcase({ lang, onSelectProject }: ProjectsShowcaseProp
             );
           })}
         </div>
-
-        {/* Subtle Note for Future Screenshots */}
-        <p
-          className="reveal mt-16 pt-6 border-t font-mono-tab text-xs tracking-wide"
-          style={{
-            borderColor: 'var(--hairline)',
-            color: 'var(--ink-400)',
-          }}
-        >
-          — {UI_COPY.projects.photoSlotHint[lang]}
-        </p>
       </div>
     </section>
   );

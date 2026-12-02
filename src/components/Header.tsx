@@ -16,8 +16,8 @@ const NAV_ITEMS = [
   { id: 'about', key: 'about' as const },
   { id: 'skills', key: 'skills' as const },
   { id: 'portfolio', key: 'projects' as const },
-  { id: 'experience', key: 'journey' as const },
-  { id: 'focus', key: 'focus' as const },
+  { id: 'case-studies', key: 'caseStudies' as const },
+  { id: 'experience', key: 'experience' as const },
   { id: 'contact', key: 'contact' as const },
 ];
 
@@ -219,7 +219,7 @@ export function Header({
 
           <div className="flex items-center justify-between pt-6 font-mono-tab text-xs" style={{ color: 'var(--ink-400)' }}>
             <span>{SITE_PROFILE.contact.email}</span>
-            <span>HCMC · VN</span>
+            <span>{lang === 'vi' ? 'TP. HCM · VN' : 'HCMC · VN'}</span>
           </div>
         </div>
       )}

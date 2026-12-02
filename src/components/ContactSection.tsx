@@ -13,14 +13,14 @@ export function ContactSection({ lang, onCopy, copiedKey }: ContactSectionProps)
       id="contact"
       className="py-24 md:py-32"
       style={{
-        backgroundColor: 'var(--warm-ground)',
-        borderTop: '2px solid var(--ember)',
+        backgroundColor: 'var(--bg-plate)',
+        borderTop: '2px solid var(--accent)',
       }}
     >
       <div className="shell-narrow">
         <div className="reveal">
-          <div className="section-bar section-bar-warm" />
-          <span className="eyebrow eyebrow-warm block mb-4">
+          <div className="section-bar" />
+          <span className="eyebrow block mb-4">
             {UI_COPY.contact.eyebrow[lang]}
           </span>
           <h2
@@ -43,15 +43,15 @@ export function ContactSection({ lang, onCopy, copiedKey }: ContactSectionProps)
         {/* Direct Contact Ruled Ledger */}
         <div
           className="reveal border-t mb-11"
-          style={{ borderColor: 'var(--warm-hairline)' }}
+          style={{ borderColor: 'var(--hairline-strong)' }}
         >
           {/* Email Row */}
           <div
             className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-5 border-b"
-            style={{ borderColor: 'var(--warm-hairline)' }}
+            style={{ borderColor: 'var(--hairline-strong)' }}
           >
             <div className="flex items-center gap-3.5">
-              <Mail className="w-4 h-4 shrink-0" style={{ color: 'var(--ember)' }} />
+              <Mail className="w-4 h-4 shrink-0" style={{ color: 'var(--accent)' }} />
               <div>
                 <span
                   className="block font-mono-tab text-[0.65rem] tracking-[0.16em] uppercase"
@@ -61,7 +61,7 @@ export function ContactSection({ lang, onCopy, copiedKey }: ContactSectionProps)
                 </span>
                 <a
                   href={`mailto:${SITE_PROFILE.contact.email}`}
-                  className="text-base sm:text-lg font-bold no-underline transition-colors hover:text-[var(--ember-hover)]"
+                  className="text-base sm:text-lg font-bold no-underline transition-colors hover:text-[var(--accent)]"
                   style={{ color: 'var(--ink-50)' }}
                 >
                   {SITE_PROFILE.contact.email}
@@ -75,11 +75,11 @@ export function ContactSection({ lang, onCopy, copiedKey }: ContactSectionProps)
               className="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[3px] border text-xs font-mono-tab cursor-pointer transition-colors"
               style={{
                 borderColor:
-                  copiedKey === 'email' ? 'var(--ember)' : 'var(--warm-hairline)',
+                  copiedKey === 'email' ? 'var(--accent)' : 'var(--hairline-strong)',
                 backgroundColor:
-                  copiedKey === 'email' ? 'var(--ember-dim)' : 'transparent',
+                  copiedKey === 'email' ? 'var(--accent-dim)' : 'transparent',
                 color:
-                  copiedKey === 'email' ? 'var(--ember-hover)' : 'var(--ink-300)',
+                  copiedKey === 'email' ? 'var(--accent)' : 'var(--ink-300)',
               }}
             >
               {copiedKey === 'email' ? (
@@ -98,10 +98,10 @@ export function ContactSection({ lang, onCopy, copiedKey }: ContactSectionProps)
           {/* Phone Row */}
           <div
             className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-5 border-b"
-            style={{ borderColor: 'var(--warm-hairline)' }}
+            style={{ borderColor: 'var(--hairline-strong)' }}
           >
             <div className="flex items-center gap-3.5">
-              <Phone className="w-4 h-4 shrink-0" style={{ color: 'var(--ember)' }} />
+              <Phone className="w-4 h-4 shrink-0" style={{ color: 'var(--accent)' }} />
               <div>
                 <span
                   className="block font-mono-tab text-[0.65rem] tracking-[0.16em] uppercase"
@@ -111,7 +111,7 @@ export function ContactSection({ lang, onCopy, copiedKey }: ContactSectionProps)
                 </span>
                 <a
                   href={SITE_PROFILE.contact.phoneHref}
-                  className="font-mono-tab text-base sm:text-lg font-medium no-underline transition-colors hover:text-[var(--ember-hover)]"
+                  className="font-mono-tab text-base sm:text-lg font-medium no-underline transition-colors hover:text-[var(--accent)]"
                   style={{ color: 'var(--ink-50)' }}
                 >
                   {SITE_PROFILE.contact.phone}
@@ -125,11 +125,11 @@ export function ContactSection({ lang, onCopy, copiedKey }: ContactSectionProps)
               className="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[3px] border text-xs font-mono-tab cursor-pointer transition-colors"
               style={{
                 borderColor:
-                  copiedKey === 'phone' ? 'var(--ember)' : 'var(--warm-hairline)',
+                  copiedKey === 'phone' ? 'var(--accent)' : 'var(--hairline-strong)',
                 backgroundColor:
-                  copiedKey === 'phone' ? 'var(--ember-dim)' : 'transparent',
+                  copiedKey === 'phone' ? 'var(--accent-dim)' : 'transparent',
                 color:
-                  copiedKey === 'phone' ? 'var(--ember-hover)' : 'var(--ink-300)',
+                  copiedKey === 'phone' ? 'var(--accent)' : 'var(--ink-300)',
               }}
             >
               {copiedKey === 'phone' ? (
@@ -148,9 +148,9 @@ export function ContactSection({ lang, onCopy, copiedKey }: ContactSectionProps)
           {/* Location Row */}
           <div
             className="flex items-center gap-3.5 py-5 border-b"
-            style={{ borderColor: 'var(--warm-hairline)' }}
+            style={{ borderColor: 'var(--hairline-strong)' }}
           >
-            <MapPin className="w-4 h-4 shrink-0" style={{ color: 'var(--ember)' }} />
+            <MapPin className="w-4 h-4 shrink-0" style={{ color: 'var(--accent)' }} />
             <div>
               <span
                 className="block font-mono-tab text-[0.65rem] tracking-[0.16em] uppercase"
@@ -171,7 +171,7 @@ export function ContactSection({ lang, onCopy, copiedKey }: ContactSectionProps)
             href={SITE_PROFILE.contact.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-warm-primary"
+            className="btn-primary"
           >
             <span>{UI_COPY.contact.ctaLinkedin[lang]}</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -181,7 +181,7 @@ export function ContactSection({ lang, onCopy, copiedKey }: ContactSectionProps)
             href={SITE_PROFILE.contact.facebook}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-warm-secondary"
+            className="btn-secondary"
           >
             <span>{UI_COPY.contact.ctaFacebook[lang]}</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -191,10 +191,10 @@ export function ContactSection({ lang, onCopy, copiedKey }: ContactSectionProps)
             href={SITE_PROFILE.contact.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium no-underline border-b transition-colors hover:text-[var(--ember-hover)]"
+            className="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium no-underline border-b transition-colors hover:text-[var(--accent-hover)]"
             style={{
-              color: 'var(--ember-hover)',
-              borderColor: 'var(--ember-border)',
+              color: 'var(--accent)',
+              borderColor: 'var(--accent-border)',
             }}
           >
             <span>{UI_COPY.contact.ctaGithub[lang]}</span>
@@ -205,4 +205,3 @@ export function ContactSection({ lang, onCopy, copiedKey }: ContactSectionProps)
     </section>
   );
 }
-
