@@ -121,18 +121,6 @@ export function ProjectsShowcase({ lang, onSelectProject }: ProjectsShowcaseProp
                           <Eye className="w-4 h-4" />
                           <span>{UI_COPY.projects.viewDetails[lang]}</span>
                         </button>
-                        {project.repoUrl && (
-                          <a
-                            href={project.repoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-sm font-medium no-underline transition-colors hover:text-[var(--accent)]"
-                            style={{ color: 'var(--ink-300)' }}
-                          >
-                            <span>{UI_COPY.projects.visitGithub[lang]}</span>
-                            <ArrowUpRight className="w-4 h-4" />
-                          </a>
-                        )}
                       </div>
                     </div>
 
@@ -220,18 +208,6 @@ export function ProjectsShowcase({ lang, onSelectProject }: ProjectsShowcaseProp
                         <Eye className="w-4 h-4" />
                         <span>{UI_COPY.projects.viewDetails[lang]}</span>
                       </button>
-                      {project.repoUrl && (
-                        <a
-                          href={project.repoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-sm font-medium no-underline transition-colors hover:text-[var(--accent)]"
-                          style={{ color: 'var(--ink-300)' }}
-                        >
-                          <span>{UI_COPY.projects.visitGithub[lang]}</span>
-                          <ArrowUpRight className="w-4 h-4" />
-                        </a>
-                      )}
                     </div>
                   </div>
 
