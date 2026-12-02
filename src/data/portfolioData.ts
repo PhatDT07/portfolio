@@ -177,8 +177,8 @@ export const SITE_PROFILE = {
     en: 'Full-Stack Software Engineer · Ho Chi Minh City, Vietnam',
   },
   headlineLede: {
-    vi: 'Biến bài toán phức tạp thành phần mềm rõ ràng, bền bỉ và đáng dùng.',
-    en: 'Turning complex problems into clean, resilient, ship-ready software.',
+    vi: 'Tôi làm sản phẩm thật và mang đến cho người dùng trải nghiệm tốt.',
+    en: 'I build real products and deliver great experiences for users.',
   },
   contact: {
     phone: '+84 847 427 827',
