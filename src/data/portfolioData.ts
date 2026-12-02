@@ -307,7 +307,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'web-gas',
     number: '01',
-    title: 'Web Gas — Gas Thành Nam',
+    title: 'Gas Thành Nam',
     subtitle: {
       vi: 'Hệ thống đặt gas trực tuyến & điều phối giao nhận đa vai trò',
       en: 'Online Gas Ordering & Multi-Role Delivery Ecosystem',
@@ -347,7 +347,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'web-parking',
     number: '02',
-    title: 'Web Parking — ParkFlow Pro',
+    title: 'ParkFlow Pro',
     subtitle: {
       vi: 'Nền tảng đặt chỗ & quản lý bãi đỗ xe thông minh',
       en: 'Smart Parking Reservation & Operations Platform',
@@ -359,8 +359,8 @@ export const PROJECTS: ProjectItem[] = [
       en: 'End-to-end web platform digitizing parking spot discovery, reservation booking, automated fee & deposit estimation, and real-time lot occupancy tracking.',
     },
     details: {
-      vi: 'Web Parking giúp tài xế tra cứu vị trí đỗ trống nhanh chóng, đặt chỗ trước với bảng tính phí ước tính & phí cọc minh bạch, đồng thời cung cấp cổng quản trị giúp chủ bãi xe theo dõi công suất, duyệt lịch đặt và tối ưu hóa vận hành hàng ngày.',
-      en: 'Web Parking lets drivers locate open bays effortlessly, reserve slots ahead with transparent estimated-fee and deposit calculations, and empowers operators to monitor live capacity, bookings, and daily turnover from a unified portal.',
+      vi: 'ParkFlow Pro giúp tài xế tra cứu vị trí đỗ trống nhanh chóng, đặt chỗ trước với bảng tính phí ước tính & phí cọc minh bạch, đồng thời cung cấp cổng quản trị giúp chủ bãi xe theo dõi công suất, duyệt lịch đặt và tối ưu hóa vận hành hàng ngày.',
+      en: 'ParkFlow Pro lets drivers locate open bays effortlessly, reserve slots ahead with transparent estimated-fee and deposit calculations, and empowers operators to monitor live capacity, bookings, and daily turnover from a unified portal.',
     },
     highlights: {
       vi: [
@@ -385,7 +385,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'web-smart-meet',
     number: '03',
-    title: 'Web Smart Meet',
+    title: 'Smart Meet',
     subtitle: {
       vi: 'Thu âm cuộc họp đa ngôn ngữ & tạo biên bản tự động bằng Gemini AI',
       en: 'AI Meeting Recorder, Multilingual Transcript & Minutes Generator',
@@ -424,7 +424,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'web-ngoc-hien-gallery',
     number: '04',
-    title: 'Web Ngoc Hien Gallery',
+    title: 'Ngoc Hien Gallery',
     subtitle: {
       vi: 'Không gian triển lãm ảnh tương tác & chuyển động nghệ thuật',
       en: 'Interactive Editorial Photo Exhibition & 3D Gallery',
@@ -463,7 +463,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'web-birthday',
     number: '05',
-    title: 'Web Birthday',
+    title: 'Happy Birthday',
     subtitle: {
       vi: 'Trải nghiệm web chúc mừng sinh nhật tương tác hiện đại',
       en: 'Modern Interactive Birthday Celebration Experience',
@@ -689,8 +689,8 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     index: '01',
     tabLabel: 'Gas Thành Nam',
     title: {
-      vi: 'Web Gas — Hệ thống đặt gas trực tuyến & điều phối giao nhận',
-      en: 'Web Gas — Online Gas Ordering & Delivery Dispatch System',
+      vi: 'Gas Thành Nam — Hệ thống đặt gas trực tuyến & điều phối giao nhận',
+      en: 'Gas Thanh Nam — Online Gas Ordering & Delivery Dispatch System',
     },
     context: {
       vi: 'Dự án cá nhân Full-Stack · Thương mại & Giao vận đa vai trò',
@@ -901,10 +901,10 @@ export const CASE_STUDIES: CaseStudyItem[] = [
   {
     id: 'cs-parking',
     index: '02',
-    tabLabel: 'Web Parking',
+    tabLabel: 'ParkFlow Pro',
     title: {
-      vi: 'Web Parking — Nền tảng đặt chỗ & vận hành bãi đỗ xe thông minh',
-      en: 'Web Parking — Smart Parking Reservation & Operations Platform',
+      vi: 'ParkFlow Pro — Nền tảng đặt chỗ & vận hành bãi đỗ xe thông minh',
+      en: 'ParkFlow Pro — Smart Parking Reservation & Operations Platform',
     },
     context: {
       vi: 'Dự án nhóm Ứng dụng Web · Đặt chỗ & Vận hành bãi đỗ xe',

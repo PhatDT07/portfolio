@@ -833,7 +833,7 @@ export function LanyardBadge({ lang }: LanyardBadgeProps) {
                 className="relative z-10 flex-1 w-full rounded-[10px] overflow-hidden border my-1.5 pointer-events-none"
                 style={{
                   borderColor: 'var(--badge-rim-inner)',
-                  backgroundColor: '#040911',
+                  backgroundColor: '#151c36',
                 }}
               >
                 <LivingEyeCanvas isActive={isFlipped} />
