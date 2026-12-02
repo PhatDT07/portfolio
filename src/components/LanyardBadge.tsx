@@ -653,7 +653,7 @@ export function LanyardBadge({ lang }: LanyardBadgeProps) {
                     src={SITE_PROFILE.avatarImage}
                     alt={SITE_PROFILE.fullName}
                     draggable={false}
-                    className="w-full h-full object-cover object-top block select-none"
+                    className="w-full h-full object-cover object-[52%_18%] scale-[1.06] block select-none"
                   />
                 ) : (
                   <div className="relative w-full h-full flex flex-col items-center justify-center p-4 text-center overflow-hidden">

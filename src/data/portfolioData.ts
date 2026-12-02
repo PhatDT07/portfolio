@@ -171,7 +171,7 @@ export const SITE_PROFILE = {
   /**
    * Drop your intro portrait into `public/images/avatar.jpg` and change to `'./images/avatar.jpg'`
    */
-  avatarImage: '' as string,
+  avatarImage: './images/avatar.jpg',
   roleLocation: {
     vi: 'Kỹ sư phần mềm Full-Stack · Hồ Chí Minh, Việt Nam',
     en: 'Full-Stack Software Engineer · Ho Chi Minh City, Vietnam',
