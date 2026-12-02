@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { RotateCw } from 'lucide-react';
 import { Lang, SITE_PROFILE, UI_COPY } from '../data/portfolioData';
 import { PortfolioParticleText, StagePointer } from './PortfolioParticleText';
+import { LivingEyeCanvas } from './LivingEyeCanvas';
 
 interface LanyardBadgeProps {
   lang: Lang;
@@ -773,11 +774,13 @@ export function LanyardBadge({ lang }: LanyardBadgeProps) {
                 <div className="lanyard-holo-stripe" />
               </div>
 
-              {/* Top Warm Accent Rule + Punch Slot + Bold Studio Mark */}
+              {/* Top Dual-Tone Gradient Accent Rule + Punch Slot + Minimal Brand Header */}
               <div className="relative z-10">
                 <div
                   className="w-full h-[2px] mb-2"
-                  style={{ backgroundColor: 'var(--ember)' }}
+                  style={{
+                    background: 'linear-gradient(90deg, var(--accent) 0%, var(--ember) 100%)',
+                  }}
                 />
                 <div className="flex justify-center mb-2">
                   <div
@@ -789,20 +792,18 @@ export function LanyardBadge({ lang }: LanyardBadgeProps) {
                   />
                 </div>
 
-                <div className="flex items-start justify-between gap-2 mb-2.5">
-                  <div>
-                    <div
-                      className="font-display text-lg tracking-[0.04em] leading-none"
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <div className="flex items-center gap-1.5">
+                    <span
+                      className="w-2 h-2 inline-block"
+                      style={{ backgroundColor: 'var(--ember)' }}
+                    />
+                    <span
+                      className="font-display text-base tracking-[0.06em] leading-none"
                       style={{ color: 'var(--ink-50)' }}
                     >
-                      {SITE_PROFILE.brand} · STUDIO
-                    </div>
-                    <div
-                      className="font-mono-tab text-[0.58rem] tracking-[0.16em] uppercase mt-1"
-                      style={{ color: 'var(--ember-hover)' }}
-                    >
-                      {UI_COPY.hero.backHeadline[lang]}
-                    </div>
+                      {SITE_PROFILE.brand}
+                    </span>
                   </div>
                   <button
                     type="button"
@@ -816,7 +817,7 @@ export function LanyardBadge({ lang }: LanyardBadgeProps) {
                       e.currentTarget.blur();
                       toggleFlip();
                     }}
-                    className="w-6 h-6 rounded-[4px] border inline-flex items-center justify-center bg-transparent cursor-pointer transition-colors hover:border-[var(--ember)] hover:text-[var(--ember-hover)]"
+                    className="w-6 h-6 rounded-[4px] border inline-flex items-center justify-center bg-transparent cursor-pointer transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                     style={{
                       borderColor: 'var(--hairline-strong)',
                       color: 'var(--ink-300)',
@@ -827,93 +828,52 @@ export function LanyardBadge({ lang }: LanyardBadgeProps) {
                 </div>
               </div>
 
-              {/* Ruled Credential Ledger */}
-              <dl
-                className="relative z-10 m-0 border-t flex-1 flex flex-col justify-center"
-                style={{ borderColor: 'var(--hairline)' }}
-              >
-                {[
-                  {
-                    k: lang === 'vi' ? 'VAI TRÒ' : 'ROLE',
-                    v: lang === 'vi' ? 'Kỹ sư phần mềm Full-Stack' : 'Full-Stack Software Engineer',
-                  },
-                  {
-                    k: lang === 'vi' ? 'THỰC TẬP' : 'INTERN',
-                    v: 'FPT Software · RBAC v1.0',
-                  },
-                  {
-                    k: lang === 'vi' ? 'ĐẠI HỌC' : 'UNIV',
-                    v: lang === 'vi' ? 'ĐH FPT · GPA 8.1' : 'FPT University · GPA 8.1',
-                  },
-                  { k: 'EMAIL', v: SITE_PROFILE.contact.email },
-                  {
-                    k: lang === 'vi' ? 'ĐIỆN THOẠI' : 'PHONE',
-                    v: SITE_PROFILE.contact.phone,
-                  },
-                  { k: 'GITHUB', v: SITE_PROFILE.contact.githubHandle },
-                ].map((item) => (
-                  <div
-                    key={item.k}
-                    className="grid grid-cols-[54px_1fr] gap-2 py-2 border-b items-baseline"
-                    style={{ borderColor: 'var(--hairline)' }}
-                  >
-                    <dt
-                      className="font-mono-tab text-[0.58rem] tracking-[0.14em]"
-                      style={{ color: 'var(--ink-400)' }}
-                    >
-                      {item.k}
-                    </dt>
-                    <dd
-                      className="m-0 font-mono-tab text-[0.68rem] font-medium truncate"
-                      style={{ color: 'var(--ink-100)' }}
-                    >
-                      {item.v}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-
-              {/* Geometric QR + Verification Strip */}
+              {/* Animated Living Eye Artwork Frame */}
               <div
-                className="relative z-10 pt-2.5 border-t flex items-center justify-between gap-3"
-                style={{ borderColor: 'var(--hairline)' }}
+                className="relative z-10 flex-1 w-full rounded-[10px] overflow-hidden border my-1.5 pointer-events-none"
+                style={{
+                  borderColor: 'var(--badge-rim-inner)',
+                  backgroundColor: '#040911',
+                }}
               >
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 36 36"
-                  className="w-11 h-11 shrink-0 p-1 rounded-[4px] border"
-                  style={{
-                    borderColor: 'var(--hairline-strong)',
-                    backgroundColor: 'var(--bg-base)',
-                  }}
-                >
-                  <rect x="2" y="2" width="10" height="10" fill="none" stroke="var(--ink-100)" strokeWidth="2" />
-                  <rect x="5" y="5" width="4" height="4" fill="var(--accent)" />
-                  <rect x="24" y="2" width="10" height="10" fill="none" stroke="var(--ink-100)" strokeWidth="2" />
-                  <rect x="27" y="5" width="4" height="4" fill="var(--ember)" />
-                  <rect x="2" y="24" width="10" height="10" fill="none" stroke="var(--ink-100)" strokeWidth="2" />
-                  <rect x="5" y="27" width="4" height="4" fill="var(--ink-100)" />
-                  <rect x="16" y="4" width="4" height="4" fill="var(--ink-300)" />
-                  <rect x="15" y="14" width="6" height="6" fill="var(--accent)" />
-                  <rect x="24" y="16" width="4" height="4" fill="var(--ink-100)" />
-                  <rect x="16" y="25" width="5" height="5" fill="var(--ink-300)" />
-                  <rect x="25" y="25" width="8" height="8" fill="var(--ink-100)" />
-                </svg>
+                <LivingEyeCanvas isActive={isFlipped} />
 
-                <div className="text-right">
-                  <div
-                    className="font-mono-tab text-[0.6rem] tracking-[0.14em]"
-                    style={{ color: 'var(--accent)' }}
-                  >
-                    {lang === 'vi' ? 'ĐÃ XÁC THỰC · THANHPHAT 2026' : 'VERIFIED · THANHPHAT 2026'}
-                  </div>
-                  <div
-                    className="font-mono-tab text-[0.58rem] mt-0.5"
-                    style={{ color: 'var(--ink-400)' }}
-                  >
-                    {lang === 'vi' ? 'TP. HỒ CHÍ MINH · VN' : 'HO CHI MINH CITY · VN'}
-                  </div>
-                </div>
+                {/* Subtle Corner Brackets */}
+                <span
+                  aria-hidden="true"
+                  className="absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l pointer-events-none"
+                  style={{ borderColor: 'var(--accent-border)' }}
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute top-2.5 right-2.5 w-2.5 h-2.5 border-t border-r pointer-events-none"
+                  style={{ borderColor: 'var(--ember-border)' }}
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-2.5 left-2.5 w-2.5 h-2.5 border-b border-l pointer-events-none"
+                  style={{ borderColor: 'var(--ember-border)' }}
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-2.5 right-2.5 w-2.5 h-2.5 border-b border-r pointer-events-none"
+                  style={{ borderColor: 'var(--accent-border)' }}
+                />
+              </div>
+
+              {/* Minimal Bottom Strip */}
+              <div
+                className="relative z-10 pt-2 border-t flex items-center justify-between font-mono-tab text-[0.58rem] tracking-[0.14em]"
+                style={{ borderColor: 'var(--hairline)', color: 'var(--ink-400)' }}
+              >
+                <span className="inline-flex items-center gap-1.5" style={{ color: 'var(--accent)' }}>
+                  <span
+                    className="w-1.5 h-1.5 rounded-full animate-pulse"
+                    style={{ backgroundColor: 'var(--accent)' }}
+                  />
+                  {SITE_PROFILE.brand}
+                </span>
+                <span>2026</span>
               </div>
             </div>
           </div>
