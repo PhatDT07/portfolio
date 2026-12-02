@@ -341,6 +341,7 @@ export const PROJECTS: ProjectItem[] = [
     imageFit: 'contain',
     imageBg: '#f8fafc',
     visualTheme: 'gas',
+    liveUrl: 'https://gasthanhnam.id.vn/',
     repoUrl: 'https://github.com/PhatDT07',
   },
   {
@@ -378,6 +379,7 @@ export const PROJECTS: ProjectItem[] = [
     imagePosition: 'bottom',
     imageFit: 'cover',
     visualTheme: 'parking',
+    liveUrl: 'https://parking-driver-tau.vercel.app/driver/auth',
     repoUrl: 'https://github.com/PhatDT07',
   },
   {
@@ -416,6 +418,7 @@ export const PROJECTS: ProjectItem[] = [
     imageFit: 'contain',
     imageBg: '#070b19',
     visualTheme: 'smartmeet',
+    liveUrl: 'https://phatdt07.github.io/SmartMeet/',
     repoUrl: 'https://github.com/PhatDT07',
   },
   {
@@ -454,6 +457,7 @@ export const PROJECTS: ProjectItem[] = [
     imageFit: 'contain',
     imageBg: '#fff7fa',
     visualTheme: 'gallery',
+    liveUrl: 'https://frontend-design-rose.vercel.app/',
     repoUrl: 'https://github.com/PhatDT07',
   },
   {
@@ -492,6 +496,7 @@ export const PROJECTS: ProjectItem[] = [
     imageFit: 'contain',
     imageBg: '#fffbf5',
     visualTheme: 'birthday',
+    liveUrl: 'https://phatdt07.github.io/happy-birthday/',
     repoUrl: 'https://github.com/PhatDT07',
   },
 ];
@@ -1146,6 +1151,7 @@ export const UI_COPY = {
     specType: { vi: 'LOẠI SẢN PHẨM', en: 'PRODUCT TYPE' },
     specFocus: { vi: 'TRỌNG TÂM', en: 'CORE FOCUS' },
     viewDetails: { vi: 'Xem chi tiết', en: 'Inspect Overview' },
+    visitLive: { vi: 'Truy cập Web', en: 'Open Live Site' },
     visitGithub: { vi: 'Xem trên GitHub', en: 'View on GitHub' },
     drawerHighlights: { vi: 'Điểm nổi bật của sản phẩm', en: 'Key Product Highlights' },
   },

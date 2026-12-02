@@ -1,4 +1,4 @@
-import { ArrowUpRight, Eye, User, Users } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Eye, User, Users } from 'lucide-react';
 import { Lang, PROJECTS, ProjectItem, UI_COPY } from '../data/portfolioData';
 import { ProjectVisualPlate } from './ProjectVisualPlate';
 
@@ -91,7 +91,24 @@ export function ProjectsShowcase({ lang, onSelectProject }: ProjectsShowcaseProp
                       >
                         {project.summary[lang]}
                       </p>
-                      <div className="flex flex-wrap items-center gap-5">
+                      <div className="flex flex-wrap items-center gap-4 sm:gap-5">
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[4px] border text-sm font-bold no-underline transition-colors"
+                            style={{
+                              borderColor: 'var(--accent-border)',
+                              backgroundColor: 'var(--accent-dim)',
+                              color: 'var(--accent)',
+                            }}
+                          >
+                            <ExternalLink className="w-3.5 h-3.5" />
+                            <span>{UI_COPY.projects.visitLive[lang]}</span>
+                            <ArrowUpRight className="w-4 h-4" />
+                          </a>
+                        )}
                         <button
                           type="button"
                           onClick={() => onSelectProject(project)}
@@ -173,7 +190,24 @@ export function ProjectsShowcase({ lang, onSelectProject }: ProjectsShowcaseProp
 
                     <ProjectSpecLedger project={project} lang={lang} />
 
-                    <div className="flex flex-wrap items-center gap-5 mt-6">
+                    <div className="flex flex-wrap items-center gap-4 sm:gap-5 mt-6">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[4px] border text-sm font-bold no-underline transition-colors"
+                          style={{
+                            borderColor: 'var(--accent-border)',
+                            backgroundColor: 'var(--accent-dim)',
+                            color: 'var(--accent)',
+                          }}
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          <span>{UI_COPY.projects.visitLive[lang]}</span>
+                          <ArrowUpRight className="w-4 h-4" />
+                        </a>
+                      )}
                       <button
                         type="button"
                         onClick={() => onSelectProject(project)}

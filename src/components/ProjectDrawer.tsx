@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ArrowUpRight, User, Users, X } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, User, Users, X } from 'lucide-react';
 import { Lang, ProjectItem, UI_COPY } from '../data/portfolioData';
 import { ProjectVisualPlate } from './ProjectVisualPlate';
 
@@ -140,17 +140,31 @@ export function ProjectDrawer({ project, lang, onClose }: ProjectDrawerProps) {
           className="pt-5 border-t flex flex-wrap items-center justify-between gap-4"
           style={{ borderColor: 'var(--hairline)' }}
         >
-          {project.repoUrl && (
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary"
-            >
-              <span>{UI_COPY.projects.visitGithub[lang]}</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-          )}
+          <div className="flex flex-wrap items-center gap-3">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+              >
+                <ExternalLink className="w-4 h-4" />
+                <span>{UI_COPY.projects.visitLive[lang]}</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            )}
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+              >
+                <span>{UI_COPY.projects.visitGithub[lang]}</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            )}
+          </div>
           <span className="font-mono-tab text-xs" style={{ color: 'var(--ink-400)' }}>
             {lang === 'vi' ? 'NHẤN ESC ĐỂ ĐÓNG' : 'ESC TO CLOSE'}
           </span>
